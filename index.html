@@ -2,694 +2,772 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy – Der Anfang von allem</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy – Der Anfang von allem · The Stories Behind the Paws</title>
+<meta name="description" content="Happy – Der Anfang von allem. Wahre Erinnerungen. Liebevoll erzählt. Mit einem Hauch Magie. Eine Geschichte der Pawstinger Story Collection.">
+<meta name="theme-color" content="#FAEFE3">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('pawstinger-night')==='1')document.documentElement.setAttribute('data-theme','night');}catch(e){}</script>
 <style>
-  :root {
-    --cream: #fdf9f4;
-    --teal: #2e6070;
-    --teal-l: #5fa8b8;
-    --teal-ll: #cde8f2;
-    --orange: #e8833a;
-    --orange-d:#c4622a;
-    --yellow: #f5c842;
-    --yellow-l:#fff8dc;
-    --green: #4a8a5c;
-    --green-l: #d4edda;
-    --text: #2e2a24;
-    --muted: #7a7068;
-  }
+/* =========================================================
+   PAWSTINGER · The Stories Behind the Paws
+   Gemeinsames Designsystem für alle Geschichten der Reihe.
+   Pro Geschichte nur die Variablen im Block
+   [data-story="happy"] anpassen (z. B. --wash-1 … --wash-3).
+   ========================================================= */
+:root{
+  --bg:#FAEFE3;
+  --page-grad:linear-gradient(180deg,#FBF1E6 0%,#F9E8E2 26%,#F4EAF1 52%,#FAEEE2 78%,#F8E7DA 100%);
+  --ink:#4A3547;
+  --ink-soft:#7D6879;
+  --gold:#B8883A;        /* Text-/Linienakzent */
+  --gold-light:#E6C27A;  /* Partikel, Glanz */
+  --pink:#F3C3D9;
+  --lavender:#DDCDF2;
+  --wash-1:rgba(243,195,217,.40);
+  --wash-2:rgba(221,205,242,.44);
+  --wash-3:rgba(250,218,190,.55);
+  --panel:#FFF9F1;
+  --shadow:0 18px 40px -18px rgba(84,59,80,.35);
+  --serif:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --text:'Lora','Iowan Old Style',Georgia,'Times New Roman',serif;
+}
+[data-theme="night"]{
+  --bg:#1D1928;
+  --page-grad:none;
+  --ink:#EBE1EE;
+  --ink-soft:#B2A3B9;
+  --gold:#E2BC74;
+  --gold-light:#F0D49A;
+  --wash-1:rgba(150,100,150,.20);
+  --wash-2:rgba(110,100,170,.22);
+  --wash-3:rgba(170,120,110,.16);
+  --panel:#272134;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.7);
+}
+[data-theme="night"] .fig img{filter:brightness(.88) saturate(.95)}
 
-  * { margin:0; padding:0; box-sizing:border-box; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{
+  background-color:var(--bg);background-image:var(--page-grad);color:var(--ink);
+  font-family:var(--text);font-size:1.125rem;line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  transition:background .5s ease,color .5s ease;
+  overflow-x:clip;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  body {
-    background: var(--cream);
-    font-family: 'Lora', Georgia, serif;
-    color: var(--text);
-  }
+/* ---------- Lesefortschritt & Bedienelemente ---------- */
+#progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--pink),var(--gold-light),var(--lavender))}
+.controls{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:55;display:flex;gap:8px;
+  opacity:0;pointer-events:none;transition:opacity .6s ease}
+.controls.show{opacity:1;pointer-events:auto}
+.ctl{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink-soft);transition:color .2s,border-color .2s}
+.ctl:hover{color:var(--gold);border-color:var(--gold)}
+.ctl svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ctl .sun{display:none}
+[data-theme="night"] .ctl .moon{display:none}
+[data-theme="night"] .ctl .sun{display:block}
 
-  /* ===== COVER ===== */
-  .cover {
-    min-height: 100vh;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 24px;
-    overflow: hidden;
-    background: linear-gradient(155deg, #0d2d3a 0%, #1e5c4a 35%, #2e8060 60%, #e8c040 100%);
-  }
+#chapnav{position:fixed;top:calc(60px + env(safe-area-inset-top,0px));right:12px;z-index:54;width:min(300px,calc(100vw - 24px));
+  background:var(--panel);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:14px;
+  box-shadow:var(--shadow);padding:10px 8px;
+  opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .3s,transform .3s,visibility .3s}
+#chapnav.open{opacity:1;visibility:visible;transform:none}
+#chapnav ol{list-style:none}
+#chapnav a{display:flex;gap:12px;align-items:baseline;padding:9px 12px;border-radius:8px;text-decoration:none;
+  font-family:var(--serif);font-size:1.2rem;line-height:1.35;color:var(--ink-soft)}
+#chapnav a span{font-size:.85rem;letter-spacing:.1em;color:var(--gold);min-width:1.6em}
+#chapnav a:hover,#chapnav a.current{color:var(--ink);background:color-mix(in srgb,var(--pink) 28%,transparent)}
 
-  .cover::before {
-    content: '';
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(ellipse at 15% 85%, rgba(232,192,64,0.45) 0%, transparent 55%),
-      radial-gradient(ellipse at 90% 10%, rgba(95,168,184,0.3) 0%, transparent 50%);
-  }
+/* ---------- Titelbereich / Cover ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:calc(26px + env(safe-area-inset-top,0px)) 24px 56px;overflow:hidden;
+  background:
+    radial-gradient(120% 60% at 50% 0%,var(--wash-1),transparent 70%),
+    radial-gradient(90% 50% at 50% 100%,var(--wash-2),transparent 70%)}
+.series{position:relative;z-index:1;font-family:var(--serif);font-size:.95rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:26px;line-height:1.5}
+.series b{font-weight:500;color:var(--gold)}
+.cover{position:relative;width:min(74vw,380px);border-radius:6px;box-shadow:var(--shadow),0 0 0 1px color-mix(in srgb,var(--gold) 30%,transparent);
+  overflow:hidden;aspect-ratio:1086/1448;z-index:1}
+.cover img{width:100%;height:100%;object-fit:cover}
+@media (min-width:640px){.cover{width:315px}.series{margin-bottom:22px}.band{margin-top:22px}}
+.cover::after{content:"";position:absolute;inset:9px;border:1px solid rgba(255,244,222,.65);border-radius:3px;pointer-events:none}
+.glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0}
+.cover .glow{background:radial-gradient(circle at 46% 17%,rgba(255,236,190,.85),transparent 24%),radial-gradient(circle at 88% 22%,rgba(255,226,170,.6),transparent 28%)}
+.hero-title{position:relative;z-index:2;margin-top:-.2rem}
+.band{font-family:var(--serif);font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:30px 0 4px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(4.2rem,22vw,7.6rem);line-height:.95;letter-spacing:.01em}
+.subtitle{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.5rem,6vw,2.1rem);color:var(--ink-soft);margin-top:6px}
+.true{font-size:.95rem;font-style:italic;color:var(--ink-soft);margin:20px auto 0;max-width:19rem;line-height:1.6}
+.teaser{max-width:26rem;margin:26px auto 0;line-height:1.75}
+.teaser em{font-style:italic;color:var(--gold)}
+.cue{margin-top:34px;font-family:var(--serif);letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;color:var(--ink-soft);text-decoration:none;display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.cue svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.5;animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
 
-  /* Italy stars/fireflies */
-  .firefly {
-    position: absolute;
-    width: 4px; height: 4px;
-    background: var(--yellow);
-    border-radius: 50%;
-    opacity: 0;
-    animation: glow 3s ease-in-out infinite;
-  }
-  @keyframes glow {
-    0%,100%{opacity:0; transform:scale(1);}
-    50%{opacity:0.9; transform:scale(1.8);}
-  }
+/* Lichtpartikel (Titelbereich & Schlussseite) */
+.motes{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.motes i{position:absolute;bottom:-12px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,var(--gold-light) 0,rgba(230,194,122,.0) 70%);
+  animation:mote linear infinite}
+.hero.paused .motes i{animation-play-state:paused}
+@keyframes mote{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  15%{opacity:.85}
+  85%{opacity:.6}
+  100%{transform:translate3d(var(--dx,20px),var(--rise,-105vh),0);opacity:0}}
 
-  .cover-content {
-    position: relative; z-index: 2;
-    text-align: center;
-    max-width: 580px;
-  }
+/* ---------- Buch ---------- */
+main{padding-bottom:2rem}
+.chapter{position:relative;padding:clamp(3.4rem,9vw,5.4rem) 0}
+.chapter::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(55% 32% at 88% 10%,rgba(230,194,122,.20),transparent 72%),radial-gradient(50% 30% at 8% 92%,rgba(243,195,217,.26),transparent 72%)}
+.chapter[data-wash="2"]::before{background:radial-gradient(55% 32% at 12% 10%,rgba(230,194,122,.20),transparent 72%),radial-gradient(50% 30% at 92% 92%,rgba(221,205,242,.34),transparent 72%)}
+[data-theme="night"] .chapter::before{opacity:.35}
+.chapter>.col{position:relative}
+.chapter[data-wash="1"]{background:linear-gradient(180deg,transparent 0,var(--wash-1) 22%,var(--wash-1) 78%,transparent 100%)}
+.chapter[data-wash="2"]{background:linear-gradient(180deg,transparent 0,var(--wash-2) 22%,var(--wash-2) 78%,transparent 100%)}
+.chapter[data-wash="3"]{background:linear-gradient(180deg,transparent 0,var(--wash-3) 22%,var(--wash-3) 78%,transparent 100%)}
+.col{width:100%;max-width:35rem;margin:0 auto;padding:0 26px}
+.chead{text-align:center;margin-bottom:2.1rem}
+.chead .no{font-family:var(--serif);font-size:.95rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.chead h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,8.2vw,2.9rem);line-height:1.15;margin-top:.5rem}
+.chead svg{display:block;margin:1.2rem auto 0;width:130px;height:20px;color:var(--gold)}
+.prose p{margin-bottom:1.35em;text-wrap:pretty;overflow-wrap:break-word;hyphens:manual}
+/* Silbentrennung nur auf schmalen Bildschirmen (lang="de"), nie bei kurzen Wörtern */
+@media (max-width:600px){
+  .prose p{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:8 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4;-webkit-hyphenate-limit-lines:2;hyphenate-limit-lines:2}
+}
+.prose .say,.prose .portrait p,.prose .name{hyphens:none;-webkit-hyphens:none}
+.chead h2,.teaser,.end p,.next p{hyphens:none;-webkit-hyphens:none}
+.prose p:last-child{margin-bottom:0}
+.prose .open::first-letter{font-family:var(--serif);font-size:3.7em;line-height:.78;float:left;padding:.07em .1em 0 0;color:var(--gold);font-weight:500}
+.say{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.6rem;line-height:1.5;text-align:center;margin:1.9rem 0 .4rem;color:var(--ink)}
+.spacer-text{height:.2rem}
 
-  .cover-icon {
-    font-size: 80px;
-    display: block;
-    margin-bottom: 14px;
-    animation: float 3.5s ease-in-out infinite;
-  }
-  @keyframes float {
-    0%,100%{transform:translateY(0);}
-    50%{transform:translateY(-14px);}
-  }
+/* Ornament zwischen den Kapiteln */
+.orn{display:block;margin:0 auto;width:150px;height:24px;color:var(--gold);opacity:.85}
 
-  .cover-badge {
-    display: inline-block;
-    background: rgba(255,255,255,0.13);
-    border: 1px solid rgba(255,255,255,0.28);
-    border-radius: 20px;
-    padding: 5px 18px;
-    font-family: 'Baloo 2', cursive;
-    font-size: 0.72rem;
-    letter-spacing: 3px;
-    color: rgba(255,255,255,0.82);
-    text-transform: uppercase;
-    margin-bottom: 18px;
-  }
+/* ---------- Illustrationen ---------- */
+.fig{position:relative;margin:2.3rem 0}
+.fig picture,.fig .frame{display:block;position:relative}
+.fig img{width:100%;height:auto}
+.bleed{width:min(100vw,var(--bw));margin-left:calc(50% - min(50vw,var(--bw)/2))}
+.fig-italy{--bw:980px}
+.fig-home{--bw:540px}
+.fig-italy .frame,.fig-home .frame{overflow:hidden}
+@media (min-width:700px){.fig-italy .frame,.fig-home .frame{border-radius:6px;box-shadow:var(--shadow)}}
+.fig-notice{width:min(82%,390px);margin-left:auto;margin-right:auto}
+.fig-notice .frame{box-shadow:var(--shadow);border-radius:3px;overflow:hidden}
+.fig-notice button{display:block;width:100%;padding:0;position:relative}
+.fig-notice button:hover .tap{opacity:1}
+.tap{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;font-family:var(--serif);font-size:.95rem;letter-spacing:.06em;
+  color:#4A3547;background:rgba(255,248,236,.9);padding:5px 12px 5px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(84,59,80,.25);opacity:.95;transition:opacity .3s}
+.tap svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.fig-car{width:min(80%,400px);margin-left:auto;margin-right:0}
+@media (min-width:760px){.fig-car{margin-right:-3.5rem}}
+.fig-car .frame{border-radius:4px;overflow:hidden;box-shadow:var(--shadow)}
+.fig-home .glow{background:radial-gradient(circle at 65% 9%,rgba(255,170,190,.95),transparent 17%)}
+.fig-italy .glow{background:radial-gradient(circle at 85% 33%,rgba(255,236,180,.9),transparent 22%)}
+.breathe{transform-origin:42% 52%}
 
-  .cover-pretitle {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--yellow);
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
+/* ---------- Name ---------- */
+.name{text-align:center;margin:2.1rem 0 1.9rem}
+.name small{display:block;font-style:italic;color:var(--ink-soft);font-size:1rem}
+.name strong{display:block;font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(4.4rem,24vw,7rem);line-height:1;color:var(--ink);margin-top:.2rem}
+.name svg{margin:.6rem auto 0;width:150px;height:24px;color:var(--gold)}
 
-  .cover-title {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 800;
-    font-size: clamp(3.2rem, 10vw, 5.5rem);
-    color: white;
-    line-height: 1.0;
-    text-shadow: 0 6px 30px rgba(0,0,0,0.4);
-    margin-bottom: 10px;
-  }
+/* ---------- Happy-Porträt ---------- */
+.portrait{text-align:center;margin:2.4rem 0}
+.portrait h3{font-family:var(--serif);font-weight:500;font-size:2.4rem;line-height:1.1}
+.portrait .who{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--gold);margin:.2rem 0 1rem}
+.portrait p{margin:0 auto;max-width:26rem}
+.traits{margin:1.3rem auto 0;font-family:var(--serif);text-transform:uppercase;color:var(--ink-soft)}
+.trait-line{display:flex;justify-content:center;align-items:baseline;gap:.75em;white-space:nowrap;
+  letter-spacing:.1em;padding-left:.1em; /* gleicht den Buchstabenabstand nach dem letzten Wort aus: echte Mittelzentrierung */
+  font-size:min(.9rem,calc((100vw - 56px)/26.5));line-height:1;margin:0 auto}
+.trait-line+.trait-line{margin-top:.95rem}
+.trait-line span+span::before{content:"·";margin-right:.75em;color:var(--gold)}
 
-  .cover-title .sub {
-    display: block;
-    font-size: clamp(1.1rem, 3.5vw, 1.5rem);
-    color: var(--yellow);
-    font-weight: 600;
-    letter-spacing: 1px;
-    margin-top: 6px;
-  }
+/* ---------- Abschluss ---------- */
+.end{text-align:center;padding:clamp(3.4rem,9vw,5.4rem) 0 0;
+  background:linear-gradient(180deg,transparent 0,var(--wash-1) 35%,var(--wash-2) 100%)}
+.end h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,10vw,3.4rem);line-height:1.1;margin:1.4rem 0 1.6rem}
+.end p{margin-bottom:1.3em}
+.next{margin:2.6rem auto 0;max-width:24rem}
+.next .lab{font-family:var(--serif);letter-spacing:.3em;text-transform:uppercase;font-size:.9rem;color:var(--gold)}
+.next .nm{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2.6rem,12vw,3.8rem);line-height:1.1;margin:.3rem 0 .4rem}
+.next p{color:var(--ink-soft);font-size:1rem;line-height:1.7}
+/* Vorbereitet für den nächsten Band (siehe Kommentar im HTML): Cover-Vorschau und Weiterlesen-Link */
+.next .next-cover{display:block;width:min(150px,42%);height:auto;margin:1.2rem auto;border-radius:4px;box-shadow:var(--shadow),0 0 0 1px color-mix(in srgb,var(--gold) 30%,transparent)}
+.next .next-link{display:inline-block;margin-top:1rem;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--ink);text-decoration:none;
+  padding-bottom:3px;border-bottom:1px solid color-mix(in srgb,var(--gold) 70%,transparent);transition:color .2s,border-color .2s}
+.next .next-link:hover{color:var(--gold);border-color:var(--gold)}
+.behind{max-width:35rem;margin:2.7rem auto 0;padding:0 26px;text-align:left}
+.behind summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;
+  font-family:var(--serif);font-size:1.15rem;font-style:italic;color:var(--ink-soft);padding:12px 0;line-height:1.5;border-top:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+.behind summary::-webkit-details-marker{display:none}
+.behind summary::after{content:"+";font-style:normal;color:var(--gold);font-size:1.5rem;line-height:1;transition:transform .3s}
+.behind[open] summary::after{transform:rotate(45deg)}
+.behind .inner{padding:1.4rem 0 .4rem;color:var(--ink-soft);font-size:1rem;line-height:1.8;text-align:center}
+.album-intro{max-width:28rem;margin:0 auto}
+.album-soon{margin:1.1rem auto 0;font-style:italic;font-size:.95rem;opacity:.9}
+.album-soon[hidden]{display:none}
+.album-grid{columns:1;column-gap:1.2rem;margin-top:1.8rem;text-align:center}
+.album-grid:empty{display:none}
+@media (min-width:520px){.album-grid{columns:2}}
+.photo{break-inside:avoid;margin:0 0 1.3rem;padding:8px 8px 10px;background:#FFFCF6;border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);
+  border-radius:2px;box-shadow:0 10px 22px -14px rgba(84,59,80,.4)}
+[data-theme="night"] .photo{background:var(--panel)}
+.photo button{display:block;width:100%;padding:0}
+.photo img{width:100%;height:auto;cursor:zoom-in}
+.photo figcaption{font-family:var(--serif);font-style:italic;font-size:1.05rem;line-height:1.45;color:var(--ink-soft);padding:.65rem .3rem .1rem}
+.photo .date{display:block;font-style:normal;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem}
+.album-end{margin-top:1.6rem;font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.6;color:var(--ink-soft);hyphens:none}
+.album-end svg{display:inline-block;vertical-align:-.12em;width:1em;height:1em;margin-left:.25em;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
-  .cover-tagline {
-    font-style: italic;
-    font-size: 1.08rem;
-    color: rgba(255,255,255,0.88);
-    line-height: 1.7;
-    margin: 16px 0 26px;
-  }
+/* ---------- Schlussseite (fester Bestandteil aller Pawstinger-Geschichten) ---------- */
+.sig{padding:3.2rem 18px clamp(2.6rem,8vw,4rem)}
+.sig-page{position:relative;overflow:hidden;max-width:31rem;margin:0 auto;padding:3.4rem 1.6rem 3rem;text-align:center;
+  background:radial-gradient(90% 55% at 50% 0%,rgba(255,255,255,.7),transparent 70%),linear-gradient(180deg,#FFF9F0,#FBEEDF);
+  border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:3px;
+  box-shadow:inset 0 0 0 7px #FFF9F0,inset 0 0 0 8px color-mix(in srgb,var(--gold) 38%,transparent),var(--shadow);color:#4A3547}
+[data-theme="night"] .sig-page{background:radial-gradient(90% 55% at 50% 0%,rgba(255,255,255,.06),transparent 70%),linear-gradient(180deg,#2C2438,#251F31);
+  box-shadow:inset 0 0 0 7px #2C2438,inset 0 0 0 8px color-mix(in srgb,var(--gold) 38%,transparent),var(--shadow);color:var(--ink)}
+.sig-page>*:not(.motes){position:relative;z-index:1}
+.sig-page .motes{z-index:0;--rise:-380px}
+.sig-orn{display:block;margin:0 auto;width:min(240px,70%);height:auto;color:var(--gold)}
+.sig-name{font-family:var(--serif);font-weight:600;font-size:clamp(2.3rem,10vw,3rem);letter-spacing:.1em;line-height:1.1;margin:1.5rem 0 .5rem}
+.sig-coll{font-family:var(--serif);font-size:.85rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-right:-.5em}
+.sig-motto{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.3rem,5.6vw,1.6rem);line-height:1.65;margin:2.2rem 0 1.6rem}
+.sig-motto span{display:block}
+.sig-heart{display:block;margin:0 auto;width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 
-  .cover-series {
-    display: inline-flex;
-    align-items: center; gap: 8px;
-    background: rgba(0,0,0,0.28);
-    border-radius: 30px;
-    padding: 8px 20px;
-    color: var(--yellow);
-    font-family: 'Baloo 2', cursive;
-    font-size: 0.8rem;
-  }
+/* ---------- Lightbox ---------- */
+#lb{position:fixed;inset:0;z-index:80;background:rgba(32,22,36,.94);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#lb.open{opacity:1;visibility:visible}
+#lb .scroll{position:absolute;inset:0;overflow:auto;display:flex;padding:3.6rem 14px 2.6rem;-webkit-overflow-scrolling:touch}
+#lb img{flex:none;margin:auto;width:auto;height:auto;max-width:calc(100vw - 28px);max-height:calc(100dvh - 7rem);cursor:zoom-in;border-radius:3px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#lb.zoom img{max-width:none;max-height:none;height:auto;width:max(190vw,1100px);cursor:zoom-out}
+#lb .x{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,248,236,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+#lb .x svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}
+#lb .hint{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-family:var(--serif);letter-spacing:.08em;color:rgba(255,255,255,.7);font-size:.95rem;pointer-events:none}
+body.lock{overflow:hidden}
 
-  .scroll-hint {
-    position: absolute;
-    bottom: 26px; left: 50%;
-    transform: translateX(-50%);
-    color: rgba(255,255,255,0.4);
-    font-family: 'Baloo 2', cursive;
-    font-size: 0.73rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    animation: bob 2s ease-in-out infinite;
-  }
-  @keyframes bob {
-    0%,100%{transform:translateX(-50%) translateY(0);}
-    50%{transform:translateX(-50%) translateY(7px);}
-  }
+/* ---------- Einblenden ---------- */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity 1.3s ease,transform 1.3s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .fig.reveal{transform:translateY(30px) scale(.985)}
+.js .fig.reveal.in{transform:none}
 
-  /* ===== STORY ===== */
-  .story-wrap {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 60px 28px 80px;
-  }
+/* ---------- Dezente Lichtanimationen ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .cover .glow{animation:shimmer 9s ease-in-out infinite}
+  .fig-italy .glow{animation:shimmer 11s ease-in-out infinite 1s}
+  .fig-home .glow{animation:pulse 6.5s ease-in-out infinite}
+  .breathe{animation:breathe 6.5s ease-in-out infinite}
+}
+@keyframes shimmer{0%,100%{opacity:0}50%{opacity:.42}}
+@keyframes pulse{0%,100%{opacity:.05}50%{opacity:.55}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.014)}}
 
-  .chapter {
-    margin-bottom: 64px;
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .chapter.visible { opacity:1; transform:translateY(0); }
-
-  .chapter-label {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 600;
-    font-size: 0.72rem;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--orange);
-    margin-bottom: 6px;
-  }
-
-  .chapter-icon { font-size: 2.2rem; display:block; margin-bottom:10px; }
-
-  .chapter-title {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 800;
-    font-size: 1.75rem;
-    color: var(--teal);
-    margin-bottom: 22px;
-    line-height: 1.2;
-  }
-
-  p {
-    font-size: 1.05rem;
-    line-height: 1.9;
-    margin-bottom: 18px;
-    color: #3a3228;
-  }
-  p:last-child { margin-bottom: 0; }
-
-  .dropcap::first-letter {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 800;
-    font-size: 3.8rem;
-    float: left;
-    line-height: 0.75;
-    margin-right: 6px;
-    margin-top: 6px;
-    color: var(--orange);
-  }
-
-  /* Italy banner */
-  .italy-banner {
-    background: linear-gradient(135deg, #1a4a3a 0%, #2e7a5a 50%, #3a9a70 100%);
-    border-radius: 20px;
-    padding: 30px 26px;
-    margin: 32px 0;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .italy-banner::before {
-    content: '🇮🇹';
-    position: absolute;
-    font-size: 110px;
-    opacity: 0.07;
-    top: -15px; right: -10px;
-  }
-  .italy-banner p {
-    color: rgba(255,255,255,0.9);
-    font-style: italic;
-    font-size: 1.08rem;
-    line-height: 1.75;
-    position: relative; z-index:1;
-    margin: 0;
-  }
-  .italy-banner .banner-icon {
-    font-size: 2.2rem;
-    display: block;
-    margin-bottom: 10px;
-  }
-
-  /* Notice / flyer moment */
-  .flyer-moment {
-    background: white;
-    border: 2px dashed #c8b89a;
-    border-radius: 16px;
-    padding: 28px 24px;
-    margin: 28px 0;
-    position: relative;
-  }
-  .flyer-moment::before {
-    content: '📋';
-    position: absolute;
-    top: -18px; left: 50%;
-    transform: translateX(-50%);
-    font-size: 2rem;
-    background: var(--cream);
-    padding: 0 8px;
-  }
-  .flyer-moment .flyer-title {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 800;
-    font-size: 1rem;
-    color: var(--orange-d);
-    text-align: center;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-  }
-  .flyer-moment p {
-    font-size: 0.97rem;
-    color: #444;
-    line-height: 1.75;
-    text-align: center;
-    font-style: italic;
-  }
-
-  /* Boxes */
-  .box-teal {
-    background: linear-gradient(135deg,#e8f4f8,#cde8f2);
-    border-left: 4px solid var(--teal-l);
-    border-radius: 0 14px 14px 0;
-    padding: 18px 22px;
-    margin: 26px 0;
-    font-style: italic;
-    font-size: 1.02rem;
-    line-height: 1.8;
-    color: #1e4a5c;
-  }
-  .box-orange {
-    background: linear-gradient(135deg,#fef4e8,#fde8cc);
-    border-left: 4px solid var(--orange);
-    border-radius: 0 14px 14px 0;
-    padding: 18px 22px;
-    margin: 26px 0;
-    font-style: italic;
-    font-size: 1.02rem;
-    line-height: 1.8;
-    color: #6b2e10;
-  }
-  .box-yellow {
-    background: linear-gradient(135deg,#fffae8,#fef2c0);
-    border-left: 4px solid var(--yellow);
-    border-radius: 0 14px 14px 0;
-    padding: 18px 22px;
-    margin: 26px 0;
-    font-style: italic;
-    font-size: 1.02rem;
-    line-height: 1.8;
-    color: #5a4400;
-  }
-  .box-green {
-    background: linear-gradient(135deg,#eef6ee,#d4edda);
-    border-left: 4px solid var(--green);
-    border-radius: 0 14px 14px 0;
-    padding: 18px 22px;
-    margin: 26px 0;
-    font-style: italic;
-    font-size: 1.02rem;
-    line-height: 1.8;
-    color: #1e4a28;
-  }
-
-  /* Happy name reveal */
-  .name-reveal {
-    text-align: center;
-    margin: 32px 0;
-    padding: 32px 20px;
-    background: linear-gradient(135deg, var(--teal) 0%, #1e4a5c 100%);
-    border-radius: 24px;
-    position: relative;
-    overflow: hidden;
-  }
-  .name-reveal::before {
-    content: '✨';
-    position: absolute;
-    font-size: 100px;
-    opacity: 0.07;
-    top: -20px; left: -10px;
-  }
-  .name-reveal .label {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 600;
-    font-size: 0.8rem;
-    letter-spacing: 4px;
-    color: var(--teal-l);
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-  .name-reveal .big-name {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 800;
-    font-size: 4rem;
-    color: var(--yellow);
-    line-height: 1;
-    text-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    margin-bottom: 10px;
-  }
-  .name-reveal p {
-    color: rgba(255,255,255,0.85);
-    font-style: italic;
-    font-size: 1rem;
-    max-width: 380px;
-    margin: 0 auto;
-    line-height: 1.7;
-  }
-
-  /* Happy trait card */
-  .happy-card {
-    background: linear-gradient(145deg,#e8f4f8,#cce8f0);
-    border: 2px solid #a0d4e8;
-    border-radius: 20px;
-    padding: 26px 22px;
-    text-align: center;
-    margin: 28px 0;
-  }
-  .happy-card .icon { font-size: 3.5rem; display:block; margin-bottom:10px; }
-  .happy-card .name {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 800;
-    font-size: 1.8rem;
-    color: var(--teal);
-    margin-bottom: 8px;
-  }
-  .happy-card .traits {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    margin-top: 12px;
-  }
-  .trait-pill {
-    background: white;
-    border-radius: 20px;
-    padding: 5px 14px;
-    font-size: 0.85rem;
-    color: var(--teal);
-    font-style: italic;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  }
-
-  .divider {
-    text-align: center;
-    color: var(--yellow);
-    font-size: 1.3rem;
-    margin: 40px 0;
-    letter-spacing: 10px;
-    opacity: 0.6;
-  }
-
-  /* End */
-  .end-wrap {
-    background: linear-gradient(155deg,#0d2d3a 0%,#1e5c4a 40%,#e8c040 100%);
-    border-radius: 28px;
-    padding: 44px 32px;
-    text-align: center;
-    margin-top: 48px;
-    position: relative;
-    overflow: hidden;
-  }
-  .end-wrap::before {
-    content:'🐾';
-    position:absolute;
-    font-size:140px;
-    opacity:0.06;
-    bottom:-20px; right:-20px;
-  }
-  .end-wrap .big { font-size:3.5rem; display:block; margin-bottom:14px; }
-  .end-wrap h2 {
-    font-family:'Baloo 2', cursive;
-    font-weight:800;
-    font-size:1.9rem;
-    color:var(--yellow);
-    margin-bottom:14px;
-  }
-  .end-wrap p {
-    color:rgba(255,255,255,0.88);
-    max-width:440px;
-    margin:0 auto 14px;
-    font-style:italic;
-    font-size:1rem;
-    line-height:1.8;
-  }
-  .pawsome-tag {
-    display:inline-block;
-    background:rgba(255,255,255,0.14);
-    border:2px solid rgba(255,255,255,0.28);
-    border-radius:30px;
-    padding:8px 24px;
-    font-family:'Baloo 2',cursive;
-    font-weight:800;
-    font-size:1.05rem;
-    color:white;
-    letter-spacing:1px;
-    margin-top:10px;
-  }
-  .pawsome-tag span { color:var(--yellow); }
-
-  .band-one-note {
-    background: rgba(255,255,255,0.1);
-    border-radius: 14px;
-    padding: 14px 18px;
-    margin: 18px auto 0;
-    max-width: 420px;
-  }
-  .band-one-note p {
-    font-size: 0.88rem;
-    color: rgba(255,255,255,0.75);
-    font-style: normal;
-    margin: 0;
-  }
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .motes{display:none}
+  .cue svg{animation:none}
+  #progress,.controls,#chapnav,#lb{transition:none}
+}
+@media (max-width:420px){body{font-size:1.08rem}.col{padding:0 22px}}
 </style>
 </head>
-<body>
+<body data-story="happy">
 
-<!-- COVER -->
-<div class="cover" id="cover">
-  <div class="firefly" style="top:20%;left:15%;animation-delay:0s;"></div>
-  <div class="firefly" style="top:60%;left:80%;animation-delay:1.2s;"></div>
-  <div class="firefly" style="top:35%;left:70%;animation-delay:0.6s;"></div>
-  <div class="firefly" style="top:75%;left:25%;animation-delay:2s;"></div>
-  <div class="firefly" style="top:15%;left:55%;animation-delay:1.8s;"></div>
-  <div class="firefly" style="top:50%;left:40%;animation-delay:0.3s;"></div>
+<!-- Gemeinsame Ornamente -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="paw" viewBox="62 3.5 26 17">
+      <g fill="currentColor">
+        <ellipse cx="75" cy="15.5" rx="4.6" ry="3.7"/>
+        <ellipse cx="68.2" cy="9.4" rx="1.8" ry="2.3"/>
+        <ellipse cx="72.6" cy="6.4" rx="1.8" ry="2.4"/>
+        <ellipse cx="77.4" cy="6.4" rx="1.8" ry="2.4"/>
+        <ellipse cx="81.8" cy="9.4" rx="1.8" ry="2.3"/>
+      </g>
+    </symbol>
+    <symbol id="sparkle" viewBox="-7 -7 14 14">
+      <path fill="currentColor" d="M0-6C.7-1.8 1.8-.7 6 0 1.8.7.7 1.8 0 6-.7 1.8-1.8.7-6 0-1.8-.7-.7-1.8 0-6z"/>
+    </symbol>
+    <symbol id="ornament" viewBox="0 0 150 24">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M4 12h52" stroke-width="1" opacity=".7"/>
+        <path d="M94 12h52" stroke-width="1" opacity=".7"/>
+      </g>
+      <g fill="currentColor">
+        <ellipse cx="75" cy="15.5" rx="4.6" ry="3.7"/>
+        <ellipse cx="68.2" cy="9.4" rx="1.8" ry="2.3"/>
+        <ellipse cx="72.6" cy="6.4" rx="1.8" ry="2.4"/>
+        <ellipse cx="77.4" cy="6.4" rx="1.8" ry="2.4"/>
+        <ellipse cx="81.8" cy="9.4" rx="1.8" ry="2.3"/>
+        <path d="M60 12l2-2 2 2-2 2zM86 12l2-2 2 2-2 2z" opacity=".8"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
 
-  <div class="cover-content">
-    <span class="cover-icon">🐱</span>
-    <div class="cover-badge">Band 1 · Der Anfang von allem</div>
-    <div class="cover-pretitle">Die Geschichte von</div>
-    <div class="cover-title">
-      Happy
-      <span class="sub">Wie alles begann</span>
-    </div>
-    <div class="cover-tagline">
-      Ein Zettel im Stiegenhaus.<br>
-      Ein kleines Katzenbaby auf einem Foto.<br>
-      Und eine Familie, die wusste: <em>Das ist er.</em>
-    </div>
-    <div class="cover-series">🐾 &nbsp; Teil 1 der Geschichte von <strong>ThePawsomeFour</strong></div>
-  </div>
-  <div class="scroll-hint">▼ &nbsp; Geschichte lesen &nbsp; ▼</div>
+<div id="progress" aria-hidden="true"></div>
+
+<div class="controls" id="controls">
+  <button class="ctl" id="navBtn" aria-label="Kapitel" aria-expanded="false" aria-controls="chapnav">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+  <button class="ctl" id="nightBtn" aria-label="Nachtlesemodus umschalten" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+  </button>
 </div>
 
-<!-- STORY -->
-<div class="story-wrap">
+<nav id="chapnav" aria-label="Kapitel">
+  <ol>
+    <li><a href="#kapitel-1"><span>I</span>Eine Reise, ein Name und ein Gefühl</a></li>
+    <li><a href="#kapitel-2"><span>II</span>Der Zettel im Stiegenhaus</a></li>
+    <li><a href="#kapitel-3"><span>III</span>Die Nachricht, die alles veränderte</a></li>
+    <li><a href="#kapitel-4"><span>IV</span>Noch süßer als auf dem Foto</a></li>
+    <li><a href="#kapitel-5"><span>V</span>Ein Name, wie für ihn gemacht</a></li>
+    <li><a href="#kapitel-6"><span>VI</span>Zuhause – von der ersten Sekunde an</a></li>
+  </ol>
+</nav>
 
-  <!-- Kapitel 1: Italien -->
-  <div class="chapter" id="ch1">
-    <span class="chapter-icon">🇮🇹</span>
-    <div class="chapter-label">Kapitel 1</div>
-    <div class="chapter-title">Eine Reise, ein Name und ein Gefühl</div>
+<!-- ================= TITEL ================= -->
+<header class="hero" id="hero">
+  <div class="motes" aria-hidden="true"></div>
+  <p class="series">Pawstinger · <b>The Stories Behind the Paws</b></p>
 
-    <p class="dropcap">Es war ein warmer Sommerurlaub in Italien. Die Familie genoss die Sonne, das Essen, die Leichtigkeit der Ferien — und jeden Abend gab es Musik, Tanz und einen Animateur, der die Gäste zum Lachen brachte. Er hieß Happy.</p>
-
-    <div class="italy-banner">
-      <span class="banner-icon">☀️</span>
-      <p>Nicht weil er so hieß auf dem Ausweis. Sondern weil er einfach so war — strahlend, herzlich, immer gut drauf. Wer Happy begegnete, konnte nicht anders als zu lächeln. Der Name blieb hängen. In den Köpfen. In den Herzen. Ganz ohne es zu wissen, hatte er der Familie ein Geschenk hinterlassen — einen Namen, der noch gebraucht werden würde.</p>
-    </div>
-
-    <p>Nach ein paar wunderschönen Wochen packte die Familie ihre Koffer und fuhr nach Hause. Das Leben wartete. Die Schule fing wieder an. Der Alltag kehrte zurück.</p>
-
-    <p>Was die Familie nicht wusste: Das Schönste stand ihnen noch bevor.</p>
+  <div class="cover">
+    <picture>
+      <source srcset="images/happy-cover.webp" type="image/webp">
+      <img src="images/happy-cover.png" width="1086" height="1448" alt="Happy, ein getigertes Kätzchen mit grünen Augen und weißer Brust, liegt zwischen Kirschblüten auf weichen Decken im Abendlicht" fetchpriority="high">
+    </picture>
+    <div class="glow" aria-hidden="true"></div>
   </div>
 
-  <div class="divider">✦ ✦ ✦</div>
+  <div class="hero-title">
+    <p class="band">Band 1</p>
+    <h1>Happy</h1>
+    <p class="subtitle">Der Anfang von allem</p>
+    <p class="true">Wahre Erinnerungen. Liebevoll erzählt. Mit einem Hauch Magie.</p>
+    <p class="teaser">Ein Zettel im Stiegenhaus.<br>Ein kleines Katzenbaby auf einem Foto.<br>Und eine Familie, die wusste: <em>Das ist er.</em></p>
+    <a class="cue" href="#kapitel-1">Lesen
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </div>
+</header>
 
-  <!-- Kapitel 2: Der Zettel -->
-  <div class="chapter" id="ch2">
-    <span class="chapter-icon">📋</span>
-    <div class="chapter-label">Kapitel 2</div>
-    <div class="chapter-title">Der Zettel im Stiegenhaus</div>
+<main id="book">
 
-    <p class="dropcap">Es war ganz unspektakulär, wie es begann. Kein großes Drama. Kein geplanter Entschluss. Einfach ein Zettel — aufgehängt im Stiegenhaus, zwischen Briefkästen und Türklingeln.</p>
-
-    <div class="flyer-moment">
-      <div class="flyer-title">⚠️ Notfallkitten — Handaufzucht</div>
-      <p>Wurden gerettet von einem Bauernhof. Waren sehr angeschlagen. Schlecht ernährt, hatten Flöhe und eine schwere Augenentzündung. Wurden behandelt, entwurmt, entfloht. Fressen selbstständig. Suchen liebevolles Zuhause.</p>
+<!-- ================= KAPITEL 1 ================= -->
+<section class="chapter" id="kapitel-1" data-wash="1" data-title="Eine Reise, ein Name und ein Gefühl">
+  <div class="col">
+    <div class="chead reveal">
+      <div class="no">Kapitel I</div>
+      <h2>Eine Reise, ein Name und ein Gefühl</h2>
+      <svg aria-hidden="true"><use href="#ornament"/></svg>
     </div>
+    <div class="prose">
+      <p class="open reveal">Es war ein warmer Sommerurlaub in Italien. Die Familie genoss die Sonne, das gute Essen und die Leichtigkeit der Ferien. Jeden Abend gab es Musik, Tanz und einen Animateur, der die Gäste zum Lachen brachte. Man nannte ihn Happy.</p>
 
-    <p>Daneben drei kleine Fotos. Drei kleine Katzenbabys, die das Leben schon früh von seiner raueren Seite kennengelernt hatten. Gefunden auf einem Bauernhof. Ausgesetzt. Krank. Aber gerettet — von Menschen, die nicht weggeschaut hatten.</p>
+      <figure class="fig fig-italy bleed reveal">
+        <div class="frame">
+          <picture>
+            <source srcset="images/happy-italy.webp" type="image/webp">
+            <img src="images/happy-italy.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Eine Familie geht barfuß und Hand in Hand an einem italienischen Strand entlang, während die Sonne rosa über dem Meer untergeht">
+          </picture>
+          <div class="glow" aria-hidden="true"></div>
+        </div>
+      </figure>
 
-    <p>Mama sah den Zettel. Sah die Fotos. Und eines dieser Fotos ließ sie einfach nicht mehr los.</p>
-
-    <div class="box-teal">
-      Nummer 2. Ein kleines Tiger-Weiß Kätzchen. Ein Bub, ungefähr sieben Wochen alt. Er sah direkt in die Kamera — mit diesen Augen, die gleichzeitig neugierig und ein bisschen verloren wirkten. Als würde er sagen: „Hallo. Ich warte hier."
+      <p class="reveal">Happy war nicht sein richtiger Name, aber er hätte kaum besser zu ihm passen können. Er war strahlend, herzlich und immer gut gelaunt. Wer ihm begegnete, musste lächeln. Der Name blieb hängen, in den Köpfen und in den Herzen. Was damals noch niemand ahnte: Dieser Name würde schon bald eine ganz besondere Bedeutung für die Familie bekommen.</p>
+      <p class="reveal">Nach ein paar wunderschönen Wochen packte die Familie die Koffer und fuhr nach Hause. Die Schule begann wieder, der Alltag kehrte zurück.</p>
+      <p class="reveal">Was sie nicht wussten: Das Schönste stand ihnen noch bevor.</p>
     </div>
   </div>
+</section>
 
-  <div class="divider">✦ ✦ ✦</div>
+<svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
 
-  <!-- Kapitel 3: Die Entscheidung -->
-  <div class="chapter" id="ch3">
-    <span class="chapter-icon">💌</span>
-    <div class="chapter-label">Kapitel 3</div>
-    <div class="chapter-title">Die Nachricht, die alles veränderte</div>
-
-    <p class="dropcap">Die Nachricht war schnell geschrieben. Kurz, aber von Herzen. Ob man vorbeikommen und die Kitten besuchen dürfe? Die Antwort kam prompt: Ja. Natürlich.</p>
-
-    <p>Was dann folgte, war das schönste Chaos. Die Familie rüstete sich für ihr erstes Katzenbaby, als wäre eine kleine Königsperson im Anmarsch — was irgendwie auch stimmte.</p>
-
-    <div class="box-orange">
-      Lea staubsaugte die ganze Wohnung, bis jedes Staubkorn kapituliert hatte. Die Katzentoilette wurde mit militärischer Präzision aufgebaut und befüllt. Futter, Näpfe, ein kuscheliges Körbchen — alles stand bereit. Das Katzenbaby sollte ankommen wie ein Gast, dem man schon lange entgegengefiebert hatte.
+<!-- ================= KAPITEL 2 ================= -->
+<section class="chapter" id="kapitel-2" data-wash="2" data-title="Der Zettel im Stiegenhaus">
+  <div class="col">
+    <div class="chead reveal">
+      <div class="no">Kapitel II</div>
+      <h2>Der Zettel im Stiegenhaus</h2>
+      <svg aria-hidden="true"><use href="#ornament"/></svg>
     </div>
+    <div class="prose">
+      <p class="reveal">Es begann ganz unspektakulär. Kein großes Drama, kein Plan. Nur ein Zettel, aufgehängt im Stiegenhaus, zwischen Briefkästen und Türklingeln.</p>
 
-    <p>Max konnte nicht stillsitzen. Er lief durch die Wohnung, schaute alle paar Minuten auf die Uhr und fragte mindestens dreimal: „Wann fahren wir endlich?"</p>
+      <figure class="fig fig-notice reveal">
+        <div class="frame">
+          <button type="button" id="noticeBtn" aria-label="Aushang vergrößern, um den Text zu lesen">
+            <picture>
+              <source srcset="images/happy-notice.webp" type="image/webp">
+              <img id="noticeImg" src="images/happy-notice.png" width="1086" height="1448" loading="lazy" decoding="async" alt="Der Aushang im Stiegenhaus: „Notfallkitten – Handaufzucht“ mit drei Fotos von Kätzchen">
+            </picture>
+            <span class="tap" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg>
+              Antippen
+            </span>
+          </button>
+        </div>
+      </figure>
 
-    <p>Papa lächelte still. Mama hatte das Foto noch einmal angeschaut. Und alle vier stiegen ins Auto — zu viert, wie immer bei den wichtigen Dingen im Leben.</p>
-  </div>
-
-  <div class="divider">✦ ✦ ✦</div>
-
-  <!-- Kapitel 4: Die Begegnung -->
-  <div class="chapter" id="ch4">
-    <span class="chapter-icon">🥹</span>
-    <div class="chapter-label">Kapitel 4</div>
-    <div class="chapter-title">Noch süßer als auf dem Foto</div>
-
-    <p class="dropcap">Als sie ankamen und das kleine grau-weiße Kätzchen zum ersten Mal in echt sahen, war es um alle geschehen. Sofort. Ohne Diskussion.</p>
-
-    <p>Das Foto hatte ihn schon süß aussehen lassen. Aber in echt? In echt war er noch süßer. Sein kleines Gesicht. Seine großen Augen. Dieses zarte grau-weiße Fell, das sich samtig anfühlte, wenn man ihn berührte.</p>
-
-    <div class="box-yellow">
-      Er kuschelte sich sofort an, als würde er sagen: „Ja. Ihr seid die Richtigen. Ich komme mit." Kein Zögern. Kein Verstecken. Einfach dieses warme, ruhige Vertrauen — als hätte er immer gewusst, dass diese Familie für ihn kommt.
-    </div>
-
-    <p>Lea konnte kaum aufhören, ihn zu streicheln. Max strahlte, ohne ein Wort zu sagen. Papa hielt ihn kurz in den Händen und war verloren. Und Mama? Mama wusste in genau diesem Moment: Er gehört zu uns.</p>
-
-    <p>Sie fuhren nach Hause. Das Kätzchen saß auf Mamas Schoß — klein, warm, schnurrend. Und während die Straße an ihnen vorbeizog, begann die Familie, sich eine ganz wichtige Frage zu stellen:</p>
-
-    <div class="box-teal">
-      „Wie sollen wir ihn nennen?"
+      <p class="reveal">„Notfallkitten – Handaufzucht“ stand darauf. Drei Katzenbabys, gerettet von einem Bauernhof. Sie waren sehr angeschlagen gewesen, schlecht ernährt, hatten Flöhe und eine schwere Augenentzündung. Inzwischen waren sie medizinisch versorgt worden, fraßen selbstständig und suchten ein liebevolles Zuhause.</p>
+      <p class="reveal">Daneben waren drei kleine Fotos von den geretteten Katzenbabys.</p>
+      <p class="reveal">Mama sah den Zettel, sah die Fotos, und eines davon ließ sie nicht mehr los.</p>
+      <p class="reveal">Nummer 2. Ein kleines Tiger-Weiß-Kätzchen, ein Bub, ungefähr sieben Wochen alt. Er sah direkt in die Kamera, neugierig und ein bisschen verloren. Als würde er sagen: „Hallo. Ich warte hier.“</p>
     </div>
   </div>
+</section>
 
-  <div class="divider">✦ ✦ ✦</div>
+<svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
 
-  <!-- Kapitel 5: Der Name -->
-  <div class="chapter" id="ch5">
-    <span class="chapter-icon">✨</span>
-    <div class="chapter-label">Kapitel 5</div>
-    <div class="chapter-title">Ein Name, der wie gemacht war</div>
-
-    <p class="dropcap">Namen für Haustiere sind manchmal kompliziert. Man überlegt. Man verwirft. Man macht Listen. Man streitet sich freundlich darüber, wessen Vorschlag besser ist.</p>
-
-    <p>Diesmal war es anders.</p>
-
-    <p>Jemand erwähnte den Urlaub. Den Animateur. Den Mann, der jeden Abend alle zum Strahlen gebracht hatte — einfach weil er so voller Freude war, so voller Wärme, so voller Leben. Der Mann, der „Happy" hieß.</p>
-
-    <p>Und dann sahen alle auf das kleine Kätzchen auf Mamas Schoß — dieses kleine Wesen, das ihnen allen schon in wenigen Stunden so viel Glück geschenkt hatte. Das schon jetzt ihr Herz wärmer machte, als es je zuvor gewesen war.</p>
-
-    <div class="name-reveal">
-      <div class="label">Ab heute heißt er</div>
-      <div class="big-name">Happy</div>
-      <p>Weil er alle glücklich macht — einfach dadurch, dass er da ist. Weil kein anderer Name je so richtig geklungen hätte. Weil manche Namen einfach warten, bis der richtige für sie kommt.</p>
+<!-- ================= KAPITEL 3 ================= -->
+<section class="chapter" id="kapitel-3" data-wash="3" data-title="Die Nachricht, die alles veränderte">
+  <div class="col">
+    <div class="chead reveal">
+      <div class="no">Kapitel III</div>
+      <h2>Die Nachricht, die alles veränderte</h2>
+      <svg aria-hidden="true"><use href="#ornament"/></svg>
+    </div>
+    <div class="prose">
+      <p class="reveal">Die Nachricht war schnell geschrieben, kurz, aber von Herzen: Ob man vorbeikommen und die Kitten besuchen dürfe? Die Antwort kam prompt. Ja, natürlich.</p>
+      <p class="reveal">Die Vorfreude war riesig. Lea und Max halfen dabei, die Wohnung aufzuräumen und alles für das neue Familienmitglied vorzubereiten. Endlich würden sie eine eigene Katze bekommen.</p>
+      <p class="reveal">Die Katzentoilette war aufgebaut, Futter und Näpfe standen bereit, und auch ein kuscheliges Körbchen wartete bereits auf seinen kleinen Bewohner.</p>
+      <p class="reveal">Papa lächelte still, während Mama sich das Foto noch einmal ansah. Dann machten sie sich gemeinsam auf den Weg.</p>
+      <p class="reveal">An diesem Tag schienen die Stunden langsamer zu vergehen als sonst.</p>
     </div>
   </div>
+</section>
 
-  <div class="divider">✦ ✦ ✦</div>
+<svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
 
-  <!-- Kapitel 6: Zuhause -->
-  <div class="chapter" id="ch6">
-    <span class="chapter-icon">🏠</span>
-    <div class="chapter-label">Kapitel 6</div>
-    <div class="chapter-title">Zuhause — von der ersten Sekunde an</div>
-
-    <p class="dropcap">Als Happy die Wohnung betrat, tat er das wie jemand, der nie woanders gelebt hatte. Er schnupperte kurz. Schaute sich um. Und dann — los.</p>
-
-    <p>Jede Ecke wurde inspiziert. Jedes Möbelstück beschnuppert. Jeder Teppich getestet. Happy erkundete sein neues Zuhause mit einer Neugier, die kein bisschen ängstlich war — als wäre er einfach endlich dort angekommen, wo er immer hätte sein sollen.</p>
-
-    <div class="box-green">
-      Abends, als die Familie zusammensaß und ein Spiel spielte — Karten auf dem Tisch, Lachen in der Luft — legte sich Happy einfach dazu. Mitten dazu. Als wäre das sein Platz. Als hätte er immer gewusst: Wenn die Menschen zusammen sind, bin ich dabei.
+<!-- ================= KAPITEL 4 ================= -->
+<section class="chapter" id="kapitel-4" data-wash="1" data-title="Noch süßer als auf dem Foto">
+  <div class="col">
+    <div class="chead reveal">
+      <div class="no">Kapitel IV</div>
+      <h2>Noch süßer als auf dem Foto</h2>
+      <svg aria-hidden="true"><use href="#ornament"/></svg>
     </div>
+    <div class="prose">
+      <p class="reveal">Als die Familie das kleine Tiger-Weiß-Kätzchen zum ersten Mal in echt sah, war es sofort um alle geschehen. Mit seinem kleinen Gesicht, den großen Augen und dem samtweichen Fell war er noch süßer als auf dem Foto.</p>
+      <p class="reveal">Er kuschelte sich gleich an, als würde er sagen: „Ja. Ihr seid die Richtigen. Ich komme mit.“ Kein Zögern, kein Verstecken, nur ein ruhiges, warmes Vertrauen, als hätte er gewusst, dass diese Familie ihn abholen kommt.</p>
+      <p class="reveal">Lea konnte kaum aufhören, ihn zu streicheln. Max strahlte. Auch Papa hielt den Kleinen kurz in seinen Händen. Und Mama wusste in diesem Moment: Er gehört zu uns.</p>
+      <p class="reveal">Dann fuhren sie nach Hause. Das Kätzchen saß auf Mamas Schoß, klein, warm und schnurrend.</p>
 
-    <p>Er schlief bei den Kindern. Er kuschelte auf Mamas Schoß. Er saß dabei, wenn Papa abends nach Hause kam. Er war einfach — da. Für alle. Immer.</p>
+      <figure class="fig fig-car reveal">
+        <div class="frame">
+          <picture>
+            <source srcset="images/happy-car.webp" type="image/webp">
+            <img src="images/happy-car.png" width="1086" height="1448" loading="lazy" decoding="async" alt="Mama sitzt im Auto und streichelt das kleine Kätzchen, das auf ihrem Schoß liegt">
+          </picture>
+        </div>
+      </figure>
 
-    <div class="happy-card">
-      <span class="icon">🐱</span>
-      <div class="name">Happy</div>
-      <p style="font-style:italic; color:#4a6070; font-size:0.95rem; margin-top:8px; margin-bottom:12px;">Grau-weiß. Das Herzstück der Familie. Der stille Tröster, der einfach spürt, wenn jemand ihn braucht — und immer zur Stelle ist.</p>
-      <div class="traits">
-        <span class="trait-pill">💙 herzlich</span>
-        <span class="trait-pill">🤗 verschmust</span>
-        <span class="trait-pill">✨ neugierig</span>
-        <span class="trait-pill">🏠 immer dabei</span>
-        <span class="trait-pill">💛 der Anfang von allem</span>
+      <p class="reveal">Während die Straße an ihnen vorbeizog, stellte sich die Familie eine wichtige Frage:</p>
+      <p class="say reveal">„Wie sollen wir ihn nennen?“</p>
+    </div>
+  </div>
+</section>
+
+<svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
+
+<!-- ================= KAPITEL 5 ================= -->
+<section class="chapter" id="kapitel-5" data-wash="2" data-title="Ein Name, wie für ihn gemacht">
+  <div class="col">
+    <div class="chead reveal">
+      <div class="no">Kapitel V</div>
+      <h2>Ein Name, wie für ihn gemacht</h2>
+      <svg aria-hidden="true"><use href="#ornament"/></svg>
+    </div>
+    <div class="prose">
+      <p class="reveal">Einen Namen für ein Haustier zu finden, ist manchmal gar nicht so leicht. Man sammelt Ideen, probiert verschiedene Namen aus und manchmal hat jeder in der Familie einen anderen Favoriten.</p>
+      <p class="reveal">Diesmal war es anders.</p>
+      <p class="reveal">Jemand erwähnte den Urlaub. Den Animateur, der jeden Abend alle zum Strahlen gebracht hatte, einfach weil er so voller Freude und Wärme war. Den Mann, den man Happy nannte.</p>
+      <p class="reveal">Und dann sahen alle auf das kleine Kätzchen auf Mamas Schoß, das ihnen in nur wenigen Stunden schon so viel Glück geschenkt hatte.</p>
+
+      <div class="name reveal">
+        <small>Ab heute heißt er</small>
+        <strong>Happy</strong>
+        <svg aria-hidden="true"><use href="#ornament"/></svg>
       </div>
+
+      <p class="reveal">Weil er alle glücklich macht, einfach dadurch, dass er da ist. Weil kein anderer Name so richtig gepasst hätte. Manche Namen warten eben, bis der Richtige für sie kommt.</p>
     </div>
-
-    <p>Happy war das erste. Das Erste von etwas, das noch viel größer werden würde. Er legte den Grundstein für eine Familie, die nicht aufhören konnte, ihr Herz zu verschenken — an flauschige, vierbeige, schnurrende, miauende Wesen, die es genauso verdient hatten wie er.</p>
-
-    <p>Er wusste das natürlich nicht. Er lag einfach auf dem Sofa und schnurrte.</p>
-
-    <p>Aber manchmal sind die größten Anfänge genau so — leise, warm, und mit geschlossenen Augen auf einem gemütlichen Kissen.</p>
   </div>
+</section>
 
-  <div class="divider">✦ ✦ ✦</div>
+<svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
 
-  <!-- Ende -->
-  <div class="chapter" id="ch7">
-    <div class="end-wrap">
-      <span class="big">🐱💙</span>
-      <h2>So begann alles.</h2>
-      <p>
-        Ein Zettel im Stiegenhaus.<br>
-        Ein kleines Katzenbaby, das auf einem Bauernhof gefunden wurde.<br>
-        Eine Familie, die hinsah — und sich entschied.
-      </p>
-      <p>
-        Happy kam als Erster.<br>
-        Aber er würde nicht alleine bleiben.<br>
-        Denn wo ein Herz so groß ist, ist immer Platz für mehr.
-      </p>
-      <div class="pawsome-tag">The<span>Pawsome</span>Four 💙</div>
-      <div class="band-one-note">
-        <p>🐾 &nbsp; Dies ist Teil 1 · Wie Balu, Tom & Heidi dazukamen — das erzählen Band 2 und Band 3.</p>
+<!-- ================= KAPITEL 6 ================= -->
+<section class="chapter" id="kapitel-6" data-wash="3" data-title="Zuhause – von der ersten Sekunde an">
+  <div class="col">
+    <div class="chead reveal">
+      <div class="no">Kapitel VI</div>
+      <h2>Zuhause – von der ersten Sekunde an</h2>
+      <svg aria-hidden="true"><use href="#ornament"/></svg>
+    </div>
+    <div class="prose">
+      <p class="reveal">Als Happy die Wohnung betrat, tat er das, als hätte er nie woanders gelebt. Neugierig und ganz ohne Angst erkundete er jede Ecke, beschnupperte die Möbel und entdeckte sein neues Zuhause.</p>
+      <p class="reveal">Am Abend saß die Familie zusammen und spielte. Und mittendrin war Happy. Gerade erst eingezogen und doch schon ein selbstverständlicher Teil der Familie.</p>
+      <p class="reveal">Für ihn war es der erste Abend in seinem neuen Zuhause. Für die Familie war es der erste von vielen gemeinsamen Abenden mit ihm.</p>
+      <p class="reveal">Er schlief bei den Kindern, kuschelte auf Mamas Schoß und saß dabei, wenn Papa abends nach Hause kam. Er war einfach da. Für alle. Immer.</p>
+
+      <div class="portrait reveal">
+        <h3>Happy</h3>
+        <div class="who">Tiger-weiß</div>
+        <p>Das Herzstück der Familie. Der stille Tröster, der einfach spürt, wenn jemand ihn braucht, und immer zur Stelle ist.</p>
+        <div class="traits"><div class="trait-line"><span>Liebenswert</span><span>Herzlich</span><span>Verschmust</span></div><div class="trait-line"><span>Neugierig</span><span>Spielfreudig</span><span>Immer dabei</span></div></div>
       </div>
+
+      <p class="reveal">Mit ihm begann ein ganz neues Kapitel im Leben der Familie. Eines, das noch viele weitere kleine Pfoten, schnurrende Momente und unvergessliche Erinnerungen mit sich bringen sollte.</p>
+      <p class="reveal">Er wusste das natürlich nicht. Er lag einfach auf dem Sofa und schnurrte.</p>
+
+      <figure class="fig fig-home bleed reveal">
+        <div class="frame">
+          <picture>
+            <source srcset="images/happy-home.webp" type="image/webp">
+            <img class="breathe" src="images/happy-home.png" width="1086" height="1448" loading="lazy" decoding="async" alt="Happy schläft völlig entspannt auf dem Rücken, die Pfötchen nach oben gestreckt, in warmem Licht">
+          </picture>
+          <div class="glow" aria-hidden="true"></div>
+        </div>
+      </figure>
+
+      <p class="reveal">Aber manchmal sind die größten Anfänge genau so: leise, warm und mit geschlossenen Augen auf einem gemütlichen Kissen.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= ABSCHLUSS ================= -->
+<footer class="end">
+  <div class="col">
+    <svg class="orn reveal" aria-hidden="true"><use href="#ornament"/></svg>
+    <h2 class="reveal">So begann alles.</h2>
+    <p class="reveal">Ein Zettel im Stiegenhaus.<br>Ein kleines Katzenbaby, das auf einem Bauernhof gefunden wurde.<br>Eine Familie, die hinsah und sich entschied.</p>
+    <p class="reveal">Happy kam als Erster.<br>Aber er würde nicht alleine bleiben.<br>Denn wo ein Herz so groß ist, ist immer Platz für mehr.</p>
+
+    <!-- ÜBERGANG ZUM NÄCHSTEN BAND (Vorschau auf die nächste Geschichte)
+         Solange Band 2 nicht online ist, bleibt dieser Block unverändert (kein Link, kein Cover).
+         Sobald die nächste Geschichte fertig ist, innerhalb von div.next ergänzen:
+           1) Nach <div class="nm">…</div> das Cover:
+              <img class="next-cover" src="images/next-cover.webp" width="1086" height="1448" loading="lazy" alt="Cover von …">
+           2) Titel in div.nm und Vorschautext im <p> austauschen
+           3) Nach dem <p> den Link:
+              <a class="next-link" href="balu.html">Weiterlesen</a>
+         (Datei balu.html liegt im selben Ordner wie index.html.) -->
+    <div class="next reveal">
+      <svg class="orn" aria-hidden="true" style="margin-bottom:1.4rem"><use href="#ornament"/></svg>
+      <div class="lab">Als Nächstes</div>
+      <div class="nm">Balu</div>
+      <p>Wie Balu, Tom und Heidi dazukamen, erzählen die nächsten Geschichten.</p>
     </div>
   </div>
 
+  <!-- FOTOALBUM „Hinter der Geschichte – echte Erinnerungen“ (fester Bestandteil aller Geschichten).
+       Die Fotos werden unten im Skript in der Liste ALBUM eingetragen, nicht hier im HTML.
+       Solange die Liste leer ist, erscheint kein Rahmen, nur der Hinweis „folgen in Kürze“. -->
+  <details class="behind reveal" id="album">
+    <summary>Hinter der Geschichte – echte Erinnerungen</summary>
+    <div class="inner">
+      <p class="album-intro">Hinter jeder Illustration steckt eine echte Erinnerung. Hier findest du einige der besonderen Momente, mit denen Happys Geschichte wirklich begann.</p>
+      <p class="album-soon" id="albumSoon">Die Originalaufnahmen zu dieser Geschichte folgen in Kürze.</p>
+      <div class="album-grid" id="albumGrid"></div>
+      <p class="album-end">Die Bilder mögen einen Hauch Magie enthalten, doch die Geschichte dahinter ist echt.<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4.5 16 4.5 10.2A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.4C19.5 16 12 20.5 12 20.5z"/></svg></p>
+    </div>
+  </details>
+
+  <!-- ============================================================
+       PAWSTINGER · SCHLUSSSEITE – in allen Geschichten unverändert verwenden.
+       Für englische Geschichten nur die Texte tauschen:
+         Zeile 1: True memories.
+         Zeile 2: Told with love.
+         Zeile 3: A little touch of magic.
+       ============================================================ -->
+  <section class="sig" aria-label="Pawstinger Story Collection">
+    <div class="sig-page reveal">
+      <div class="motes" aria-hidden="true"></div>
+      <svg class="sig-orn" viewBox="0 0 240 28" aria-hidden="true">
+        <use href="#sparkle" x="6" y="7" width="14" height="14"/>
+        <path d="M30 14h66M144 14h66" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".7" fill="none"/>
+        <use href="#paw" x="104" y="4" width="32" height="20"/>
+        <use href="#sparkle" x="220" y="7" width="14" height="14"/>
+      </svg>
+      <div class="sig-name">Pawstinger</div>
+      <div class="sig-coll">The Story Collection</div>
+      <p class="sig-motto"><span>Wahre Erinnerungen.</span><span>Liebevoll erzählt.</span><span>Mit einem Hauch Magie.</span></p>
+      <svg class="sig-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4.5 16 4.5 10.2A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.4C19.5 16 12 20.5 12 20.5z"/></svg>
+    </div>
+  </section>
+</footer>
+
+<!-- ================= LIGHTBOX ================= -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Notfallkitten-Aushang, vergrößert" aria-hidden="true">
+  <div class="scroll"><img id="lbImg" alt="Der Aushang „Notfallkitten – Handaufzucht“ in voller Größe"></div>
+  <button class="x" id="lbClose" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="hint" id="lbHint">Bild antippen zum Zoomen</div>
 </div>
 
 <script>
-  const chapters = document.querySelectorAll('.chapter');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.08 });
-  chapters.forEach(c => observer.observe(c));
+/* ============================================================
+   FOTOALBUM – hier die Originalfotos eintragen (Reihenfolge = Anzeige).
+   Fotos liegen im Ordner images/album/. Beispiel für einen Eintrag:
+     { src:'images/album/01-zettel.jpg', w:1600, h:1200,
+       alt:'Der Originalzettel im Stiegenhaus',
+       caption:'Der Zettel, der alles verändert hat.', date:'Sommer 2024' },
+   w/h = Breite/Höhe des Fotos in Pixel (erhält das Seitenverhältnis);
+   caption und date sind optional. Leere Liste = Album zeigt nur den Hinweis.
+   ============================================================ */
+var ALBUM=[
+];
+
+(function(){
+  var doc=document, root=doc.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Lesefortschritt + Bedienelemente ---- */
+  var bar=doc.getElementById('progress'), controls=doc.getElementById('controls'), ticking=false;
+  function update(){
+    var h=root.scrollHeight-window.innerHeight, y=window.scrollY||root.scrollTop;
+    bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,y/h)):0)+')';
+    controls.classList.toggle('show',y>window.innerHeight*.5);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+  window.addEventListener('resize',update);update();
+
+  /* ---- Nachtmodus ---- */
+  var nightBtn=doc.getElementById('nightBtn'), meta=doc.querySelector('meta[name="theme-color"]');
+  function setNight(on,save){
+    if(on)root.setAttribute('data-theme','night');else root.removeAttribute('data-theme');
+    nightBtn.setAttribute('aria-pressed',on?'true':'false');
+    if(meta)meta.setAttribute('content',on?'#1D1928':'#FAEFE3');
+    if(save){try{localStorage.setItem('pawstinger-night',on?'1':'0');}catch(e){}}
+  }
+  setNight(root.getAttribute('data-theme')==='night',false);
+  nightBtn.addEventListener('click',function(){setNight(root.getAttribute('data-theme')!=='night',true);});
+
+  /* ---- Kapitelnavigation ---- */
+  var nav=doc.getElementById('chapnav'), navBtn=doc.getElementById('navBtn');
+  function toggleNav(open){
+    var o=typeof open==='boolean'?open:!nav.classList.contains('open');
+    nav.classList.toggle('open',o);navBtn.setAttribute('aria-expanded',o?'true':'false');
+  }
+  navBtn.addEventListener('click',function(e){e.stopPropagation();toggleNav();});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))toggleNav(false);});
+  doc.addEventListener('click',function(e){if(!nav.contains(e.target))toggleNav(false);});
+
+  var links={};[].forEach.call(nav.querySelectorAll('a'),function(a){links[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var cur=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){
+        Object.keys(links).forEach(function(k){links[k].classList.remove('current');});
+        var l=links[en.target.id];if(l)l.classList.add('current');
+      }});
+    },{rootMargin:'-45% 0px -50% 0px'});
+    [].forEach.call(doc.querySelectorAll('.chapter'),function(c){cur.observe(c);});
+
+    /* ---- Sanftes Einblenden ---- */
+    var rv=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');rv.unobserve(en.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    [].forEach.call(doc.querySelectorAll('.reveal'),function(el){rv.observe(el);});
+
+    /* ---- Partikel nur sichtbar, wenn Titelbereich im Bild ---- */
+    var hero=doc.getElementById('hero');
+    new IntersectionObserver(function(es){hero.classList.toggle('paused',!es[0].isIntersecting);}).observe(hero);
+  }else{
+    [].forEach.call(doc.querySelectorAll('.reveal'),function(el){el.classList.add('in');});
+  }
+
+  /* ---- Goldene Lichtpartikel (Titelbereich & Schlussseite) ---- */
+  if(!reduce){
+    [].forEach.call(doc.querySelectorAll('.motes'),function(box){
+      var inSig=!!box.closest('.sig-page'), n=inSig?9:(window.innerWidth<600?16:26);
+      for(var i=0;i<n;i++){
+        var p=doc.createElement('i'), s=3+Math.random()*(inSig?5:7);
+        p.style.cssText='left:'+(Math.random()*100)+'%;width:'+s+'px;height:'+s+'px;'+
+          'animation-duration:'+((inSig?16:18)+Math.random()*22)+'s;animation-delay:-'+(Math.random()*30)+'s;'+
+          '--dx:'+((Math.random()*60-30)|0)+'px';
+        box.appendChild(p);
+      }
+    });
+  }
+
+  /* ---- Lightbox (Aushang & Fotoalbum) ---- */
+  var lb=doc.getElementById('lb'), lbImg=doc.getElementById('lbImg'), lbClose=doc.getElementById('lbClose'),
+      lbHint=doc.getElementById('lbHint'), noticeBtn=doc.getElementById('noticeBtn'), noticeImg=doc.getElementById('noticeImg'), lastFocus=null;
+  function openLb(src,alt,label){
+    lastFocus=doc.activeElement;
+    lbImg.src=src;lbImg.alt=alt||'';lb.setAttribute('aria-label',label||'Bild, vergrößert');
+    lb.classList.remove('zoom');lbHint.textContent='Bild antippen zum Zoomen';
+    lb.classList.add('open');lb.setAttribute('aria-hidden','false');doc.body.classList.add('lock');lbClose.focus();
+  }
+  function closeLb(){
+    lb.classList.remove('open');lb.setAttribute('aria-hidden','true');doc.body.classList.remove('lock');
+    if(lastFocus)lastFocus.focus();
+  }
+  noticeBtn.addEventListener('click',function(){openLb(noticeImg.currentSrc||noticeImg.src,noticeImg.alt,'Notfallkitten-Aushang, vergrößert');});
+  lbClose.addEventListener('click',closeLb);
+  lbImg.addEventListener('click',function(e){
+    e.stopPropagation();
+    var z=lb.classList.toggle('zoom');
+    lbHint.textContent=z?'Zum Lesen wischen · antippen zum Verkleinern':'Bild antippen zum Zoomen';
+    var sc=lb.querySelector('.scroll');
+    if(z){sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;sc.scrollTop=0;}
+  });
+  lb.querySelector('.scroll').addEventListener('click',function(e){if(e.target===this)closeLb();});
+  /* ---- Fotoalbum: Fotos aus der Liste ALBUM aufbauen ---- */
+  (function(){
+    var grid=doc.getElementById('albumGrid'), soon=doc.getElementById('albumSoon');
+    if(!grid||!ALBUM.length)return;
+    ALBUM.forEach(function(it){
+      var fig=doc.createElement('figure'), btn=doc.createElement('button'), img=doc.createElement('img');
+      fig.className='photo';btn.type='button';btn.setAttribute('aria-label','Foto vergrößern');
+      img.src=it.src;img.alt=it.alt||it.caption||'Erinnerungsfoto';img.loading='lazy';img.decoding='async';
+      if(it.w&&it.h){img.width=it.w;img.height=it.h;}
+      btn.appendChild(img);fig.appendChild(btn);
+      if(it.caption||it.date){
+        var fc=doc.createElement('figcaption');
+        if(it.date){var d=doc.createElement('span');d.className='date';d.textContent=it.date;fc.appendChild(d);}
+        if(it.caption)fc.appendChild(doc.createTextNode(it.caption));
+        fig.appendChild(fc);
+      }
+      btn.addEventListener('click',function(){openLb(it.full||it.src,img.alt,'Foto, vergrößert');});
+      grid.appendChild(fig);
+    });
+    if(soon)soon.hidden=true;
+  })();
+
+  doc.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){if(lb.classList.contains('open'))closeLb();else toggleNav(false);}
+  });
+})();
 </script>
 </body>
 </html>
