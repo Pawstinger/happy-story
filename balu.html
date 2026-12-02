@@ -2,492 +2,753 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy & Balu – Das große Abenteuer</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freunde fürs Leben – Happy &amp; Balu · The Stories Behind the Paws</title>
+<meta name="description" content="Freunde fürs Leben – Band II · Happy &amp; Balu. Wahre Erinnerungen. Liebevoll erzählt. Mit einem Hauch Magie. Eine Geschichte der Pawstinger Story Collection.">
+<meta name="theme-color" content="#FAEFE3">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('pawstinger-night')==='1')document.documentElement.setAttribute('data-theme','night');}catch(e){}</script>
 <style>
-  :root {
-    --cream: #fdf6ed;
-    --warm: #f5e6d0;
-    --orange: #e8833a;
-    --orange-dark: #c4622a;
-    --teal: #3a7d8c;
-    --teal-light: #5fa8b8;
-    --grey: #8a8fa8;
-    --text: #2e2a24;
-    --shadow: rgba(46,42,36,0.12);
-  }
+/* =========================================================
+   PAWSTINGER · The Stories Behind the Paws
+   Gemeinsames Designsystem für alle Geschichten der Reihe.
+   Pro Geschichte nur die Variablen im Block
+   [data-story="happy"] anpassen (z. B. --wash-1 … --wash-3).
+   ========================================================= */
+:root{
+  --bg:#FAEFE3;
+  --page-grad:linear-gradient(180deg,#FBF1E6 0%,#F9E8E2 26%,#F4EAF1 52%,#FAEEE2 78%,#F8E7DA 100%);
+  --ink:#4A3547;
+  --ink-soft:#7D6879;
+  --gold:#B8883A;        /* Text-/Linienakzent */
+  --gold-light:#E6C27A;  /* Partikel, Glanz */
+  --pink:#F3C3D9;
+  --lavender:#DDCDF2;
+  --wash-1:rgba(243,195,217,.40);
+  --wash-2:rgba(221,205,242,.44);
+  --wash-3:rgba(250,218,190,.55);
+  --panel:#FFF9F1;
+  --shadow:0 18px 40px -18px rgba(84,59,80,.35);
+  --serif:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --text:'Lora','Iowan Old Style',Georgia,'Times New Roman',serif;
+}
+[data-theme="night"]{
+  --bg:#1D1928;
+  --page-grad:none;
+  --ink:#EBE1EE;
+  --ink-soft:#B2A3B9;
+  --gold:#E2BC74;
+  --gold-light:#F0D49A;
+  --wash-1:rgba(150,100,150,.20);
+  --wash-2:rgba(110,100,170,.22);
+  --wash-3:rgba(170,120,110,.16);
+  --panel:#272134;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.7);
+}
+[data-theme="night"] .fig img{filter:brightness(.88) saturate(.95)}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{
+  background-color:var(--bg);background-image:var(--page-grad);color:var(--ink);
+  font-family:var(--text);font-size:1.125rem;line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  transition:background .5s ease,color .5s ease;
+  overflow-x:clip;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  body {
-    background: var(--cream);
-    font-family: 'Lora', Georgia, serif;
-    color: var(--text);
-    min-height: 100vh;
-  }
+/* ---------- Lesefortschritt & Bedienelemente ---------- */
+#progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--pink),var(--gold-light),var(--lavender))}
+.controls{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:55;display:flex;gap:8px;
+  opacity:0;pointer-events:none;transition:opacity .6s ease}
+.controls.show{opacity:1;pointer-events:auto}
+.ctl{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink-soft);transition:color .2s,border-color .2s}
+.ctl:hover{color:var(--gold);border-color:var(--gold)}
+.ctl svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ctl .sun{display:none}
+[data-theme="night"] .ctl .moon{display:none}
+[data-theme="night"] .ctl .sun{display:block}
 
-  /* ---- COVER ---- */
-  .cover {
-    min-height: 100vh;
-    background: linear-gradient(160deg, #1a3a4a 0%, #2e6070 45%, #e8833a 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 24px;
-    position: relative;
-    overflow: hidden;
-  }
+#chapnav{position:fixed;top:calc(60px + env(safe-area-inset-top,0px));right:12px;z-index:54;width:min(300px,calc(100vw - 24px));
+  background:var(--panel);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:14px;
+  box-shadow:var(--shadow);padding:10px 8px;
+  opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .3s,transform .3s,visibility .3s}
+#chapnav.open{opacity:1;visibility:visible;transform:none}
+#chapnav ol{list-style:none}
+#chapnav a{display:flex;gap:12px;align-items:baseline;padding:9px 12px;border-radius:8px;text-decoration:none;
+  font-family:var(--serif);font-size:1.2rem;line-height:1.35;color:var(--ink-soft)}
+#chapnav a span{font-size:.85rem;letter-spacing:.1em;color:var(--gold);min-width:1.6em}
+#chapnav a:hover,#chapnav a.current{color:var(--ink);background:color-mix(in srgb,var(--pink) 28%,transparent)}
 
-  .cover::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 30% 70%, rgba(232,131,58,0.35) 0%, transparent 60%),
-                radial-gradient(ellipse at 80% 20%, rgba(95,168,184,0.25) 0%, transparent 50%);
-  }
+/* ---------- Titelbereich / Cover ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:calc(26px + env(safe-area-inset-top,0px)) 24px 56px;overflow:hidden;
+  background:
+    radial-gradient(120% 60% at 50% 0%,var(--wash-1),transparent 70%),
+    radial-gradient(90% 50% at 50% 100%,var(--wash-2),transparent 70%)}
+.series{position:relative;z-index:1;font-family:var(--serif);font-size:.95rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:26px;line-height:1.5}
+.series b{font-weight:500;color:var(--gold)}
+.cover{position:relative;width:min(74vw,380px);border-radius:6px;box-shadow:var(--shadow),0 0 0 1px color-mix(in srgb,var(--gold) 30%,transparent);
+  overflow:hidden;aspect-ratio:1086/1448;z-index:1}
+.cover img{width:100%;height:100%;object-fit:cover}
+@media (min-width:640px){.cover{width:315px}.series{margin-bottom:22px}.band{margin-top:22px}}
+.cover::after{content:"";position:absolute;inset:9px;border:1px solid rgba(255,244,222,.65);border-radius:3px;pointer-events:none}
+.glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0}
+.cover .glow{background:radial-gradient(circle at 46% 17%,rgba(255,236,190,.85),transparent 24%),radial-gradient(circle at 88% 22%,rgba(255,226,170,.6),transparent 28%)}
+.hero-title{position:relative;z-index:2;margin-top:-.2rem}
+.band{font-family:var(--serif);font-size:.95rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:30px 0 4px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(4.2rem,22vw,7.6rem);line-height:.95;letter-spacing:.01em}
+.subtitle{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.5rem,6vw,2.1rem);color:var(--ink-soft);margin-top:6px}
+.true{font-size:.95rem;font-style:italic;color:var(--ink-soft);margin:20px auto 0;max-width:19rem;line-height:1.6}
+.teaser{max-width:26rem;margin:26px auto 0;line-height:1.75}
+.teaser em{font-style:italic;color:var(--gold)}
+.cue{margin-top:34px;font-family:var(--serif);letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;color:var(--ink-soft);text-decoration:none;display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.cue svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.5;animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
 
-  .stars {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    pointer-events: none;
-  }
+/* Lichtpartikel (Titelbereich & Schlussseite) */
+.motes{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.motes i{position:absolute;bottom:-12px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,var(--gold-light) 0,rgba(230,194,122,.0) 70%);
+  animation:mote linear infinite}
+.hero.paused .motes i{animation-play-state:paused}
+@keyframes mote{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  15%{opacity:.85}
+  85%{opacity:.6}
+  100%{transform:translate3d(var(--dx,20px),var(--rise,-105vh),0);opacity:0}}
 
-  .star {
-    position: absolute;
-    width: 3px; height: 3px;
-    background: white;
-    border-radius: 50%;
-    opacity: 0;
-    animation: twinkle 3s infinite;
-  }
+/* ---------- Buch ---------- */
+main{padding-bottom:2rem}
+.chapter{position:relative;padding:clamp(3.4rem,9vw,5.4rem) 0}
+.chapter::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(55% 32% at 88% 10%,rgba(230,194,122,.20),transparent 72%),radial-gradient(50% 30% at 8% 92%,rgba(243,195,217,.26),transparent 72%)}
+.chapter[data-wash="2"]::before{background:radial-gradient(55% 32% at 12% 10%,rgba(230,194,122,.20),transparent 72%),radial-gradient(50% 30% at 92% 92%,rgba(221,205,242,.34),transparent 72%)}
+[data-theme="night"] .chapter::before{opacity:.35}
+.chapter>.col{position:relative}
+.chapter[data-wash="1"]{background:linear-gradient(180deg,transparent 0,var(--wash-1) 22%,var(--wash-1) 78%,transparent 100%)}
+.chapter[data-wash="2"]{background:linear-gradient(180deg,transparent 0,var(--wash-2) 22%,var(--wash-2) 78%,transparent 100%)}
+.chapter[data-wash="3"]{background:linear-gradient(180deg,transparent 0,var(--wash-3) 22%,var(--wash-3) 78%,transparent 100%)}
+.col{width:100%;max-width:35rem;margin:0 auto;padding:0 26px}
+.chead{text-align:center;margin-bottom:2.1rem}
+.chead .no{font-family:var(--serif);font-size:.95rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.chead h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,8.2vw,2.9rem);line-height:1.15;margin-top:.5rem}
+.chead svg{display:block;margin:1.2rem auto 0;width:130px;height:20px;color:var(--gold)}
+.prose p{margin-bottom:1.35em;text-wrap:pretty;overflow-wrap:break-word;hyphens:manual}
+/* Silbentrennung nur auf schmalen Bildschirmen (lang="de"), nie bei kurzen Wörtern */
+@media (max-width:600px){
+  .prose p{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:8 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4;-webkit-hyphenate-limit-lines:2;hyphenate-limit-lines:2}
+}
+.prose .say,.prose .portrait p,.prose .name{hyphens:none;-webkit-hyphens:none}
+.chead h2,.teaser,.end p,.next p{hyphens:none;-webkit-hyphens:none}
+.prose p:last-child{margin-bottom:0}
+.prose .open::first-letter{font-family:var(--serif);font-size:3.7em;line-height:.78;float:left;padding:.07em .1em 0 0;color:var(--gold);font-weight:500}
+.say{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.6rem;line-height:1.5;text-align:center;margin:1.9rem 0 .4rem;color:var(--ink)}
+.spacer-text{height:.2rem}
 
-  @keyframes twinkle {
-    0%, 100% { opacity: 0; }
-    50% { opacity: 0.8; }
-  }
+/* Ornament zwischen den Kapiteln */
+.orn{display:block;margin:0 auto;width:150px;height:24px;color:var(--gold);opacity:.85}
 
-  .cover-content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    max-width: 600px;
-  }
+/* ---------- Illustrationen ---------- */
+.fig{position:relative;margin:2.3rem 0}
+.fig picture,.fig .frame{display:block;position:relative}
+.fig img{width:100%;height:auto}
+.bleed{width:min(100vw,var(--bw));margin-left:calc(50% - min(50vw,var(--bw)/2))}
+.fig-italy{--bw:980px}
+.fig-home{--bw:540px}
+.fig-italy .frame,.fig-home .frame{overflow:hidden}
+@media (min-width:700px){.fig-italy .frame,.fig-home .frame{border-radius:6px;box-shadow:var(--shadow)}}
+.fig-notice{width:min(82%,390px);margin-left:auto;margin-right:auto}
+.fig-notice .frame{box-shadow:var(--shadow);border-radius:3px;overflow:hidden}
+.fig-notice button{display:block;width:100%;padding:0;position:relative}
+.fig-notice button:hover .tap{opacity:1}
+.tap{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;font-family:var(--serif);font-size:.95rem;letter-spacing:.06em;
+  color:#4A3547;background:rgba(255,248,236,.9);padding:5px 12px 5px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(84,59,80,.25);opacity:.95;transition:opacity .3s}
+.tap svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.fig-car{width:min(80%,400px);margin-left:auto;margin-right:0}
+@media (min-width:760px){.fig-car{margin-right:-3.5rem}}
+.fig-car .frame{border-radius:4px;overflow:hidden;box-shadow:var(--shadow)}
+.fig-home .glow{background:radial-gradient(circle at 65% 9%,rgba(255,170,190,.95),transparent 17%)}
+.fig-italy .glow{background:radial-gradient(circle at 85% 33%,rgba(255,236,180,.9),transparent 22%)}
+.breathe{transform-origin:42% 52%}
 
-  .cat-emoji-pair {
-    font-size: 80px;
-    margin-bottom: 16px;
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    align-items: center;
-    animation: float 3s ease-in-out infinite;
-  }
+/* ---------- Name ---------- */
+.name{text-align:center;margin:2.1rem 0 1.9rem}
+.name small{display:block;font-style:italic;color:var(--ink-soft);font-size:1rem}
+.name strong{display:block;font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(4.4rem,24vw,7rem);line-height:1;color:var(--ink);margin-top:.2rem}
+.name svg{margin:.6rem auto 0;width:150px;height:24px;color:var(--gold)}
 
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-  }
+/* ---------- Happy-Porträt ---------- */
+.portrait{text-align:center;margin:2.4rem 0}
+.portrait h3{font-family:var(--serif);font-weight:500;font-size:2.4rem;line-height:1.1}
+.portrait .who{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--gold);margin:.2rem 0 1rem}
+.portrait p{margin:0 auto;max-width:26rem}
+.traits{margin:1.3rem auto 0;font-family:var(--serif);text-transform:uppercase;color:var(--ink-soft)}
+.trait-line{display:flex;justify-content:center;align-items:baseline;gap:.75em;white-space:nowrap;
+  letter-spacing:.1em;padding-left:.1em; /* gleicht den Buchstabenabstand nach dem letzten Wort aus: echte Mittelzentrierung */
+  font-size:min(.9rem,calc((100vw - 56px)/26.5));line-height:1;margin:0 auto}
+.trait-line+.trait-line{margin-top:.95rem}
+.trait-line span+span::before{content:"·";margin-right:.75em;color:var(--gold)}
 
-  .cover-subtitle {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 600;
-    font-size: 1rem;
-    color: rgba(255,255,255,0.7);
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
+/* ---------- Abschluss ---------- */
+.end{text-align:center;padding:clamp(3.4rem,9vw,5.4rem) 0 0;
+  background:linear-gradient(180deg,transparent 0,var(--wash-1) 35%,var(--wash-2) 100%)}
+.end h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,10vw,3.4rem);line-height:1.1;margin:1.4rem 0 1.6rem}
+.end p{margin-bottom:1.3em}
+.next{margin:2.6rem auto 0;max-width:24rem}
+.next .lab{font-family:var(--serif);letter-spacing:.3em;text-transform:uppercase;font-size:.9rem;color:var(--gold)}
+.next .nm{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2.6rem,12vw,3.8rem);line-height:1.1;margin:.3rem 0 .4rem}
+.next p{color:var(--ink-soft);font-size:1rem;line-height:1.7}
+/* Vorbereitet für den nächsten Band (siehe Kommentar im HTML): Cover-Vorschau und Weiterlesen-Link */
+.next .next-cover{display:block;width:min(150px,42%);height:auto;margin:1.2rem auto;border-radius:4px;box-shadow:var(--shadow),0 0 0 1px color-mix(in srgb,var(--gold) 30%,transparent)}
+.next .next-link{display:inline-block;margin-top:1rem;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--ink);text-decoration:none;
+  padding-bottom:3px;border-bottom:1px solid color-mix(in srgb,var(--gold) 70%,transparent);transition:color .2s,border-color .2s}
+.next .next-link:hover{color:var(--gold);border-color:var(--gold)}
+.behind{max-width:35rem;margin:2.7rem auto 0;padding:0 26px;text-align:left}
+.behind summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;
+  font-family:var(--serif);font-size:1.15rem;font-style:italic;color:var(--ink-soft);padding:12px 0;line-height:1.5;border-top:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+.behind summary::-webkit-details-marker{display:none}
+.behind summary::after{content:"+";font-style:normal;color:var(--gold);font-size:1.5rem;line-height:1;transition:transform .3s}
+.behind[open] summary::after{transform:rotate(45deg)}
+.behind .inner{padding:1.4rem 0 .4rem;color:var(--ink-soft);font-size:1rem;line-height:1.8;text-align:center}
+.album-intro{max-width:28rem;margin:0 auto}
+.album-soon{margin:1.1rem auto 0;font-style:italic;font-size:.95rem;opacity:.9}
+.album-soon[hidden]{display:none}
+.album-grid{columns:1;column-gap:1.2rem;margin-top:1.8rem;text-align:center}
+.album-grid:empty{display:none}
+@media (min-width:520px){.album-grid{columns:2}}
+.photo{break-inside:avoid;margin:0 0 1.3rem;padding:8px 8px 10px;background:#FFFCF6;border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);
+  border-radius:2px;box-shadow:0 10px 22px -14px rgba(84,59,80,.4)}
+[data-theme="night"] .photo{background:var(--panel)}
+.photo button{display:block;width:100%;padding:0}
+.photo img{width:100%;height:auto;cursor:zoom-in}
+.photo figcaption{font-family:var(--serif);font-style:italic;font-size:1.05rem;line-height:1.45;color:var(--ink-soft);padding:.65rem .3rem .1rem}
+.photo .date{display:block;font-style:normal;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem}
+.album-end{margin-top:1.6rem;font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.6;color:var(--ink-soft);hyphens:none}
+.album-end svg{display:inline-block;vertical-align:-.12em;width:1em;height:1em;margin-left:.25em;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
-  .cover-title {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 800;
-    font-size: clamp(2.8rem, 8vw, 5rem);
-    color: white;
-    line-height: 1.05;
-    text-shadow: 0 4px 24px rgba(0,0,0,0.3);
-    margin-bottom: 8px;
-  }
+/* ---------- Schlussseite (fester Bestandteil aller Pawstinger-Geschichten) ---------- */
+.sig{padding:3.2rem 18px clamp(2.6rem,8vw,4rem)}
+.sig-page{position:relative;overflow:hidden;max-width:31rem;margin:0 auto;padding:3.4rem 1.6rem 3rem;text-align:center;
+  background:radial-gradient(90% 55% at 50% 0%,rgba(255,255,255,.7),transparent 70%),linear-gradient(180deg,#FFF9F0,#FBEEDF);
+  border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:3px;
+  box-shadow:inset 0 0 0 7px #FFF9F0,inset 0 0 0 8px color-mix(in srgb,var(--gold) 38%,transparent),var(--shadow);color:#4A3547}
+[data-theme="night"] .sig-page{background:radial-gradient(90% 55% at 50% 0%,rgba(255,255,255,.06),transparent 70%),linear-gradient(180deg,#2C2438,#251F31);
+  box-shadow:inset 0 0 0 7px #2C2438,inset 0 0 0 8px color-mix(in srgb,var(--gold) 38%,transparent),var(--shadow);color:var(--ink)}
+.sig-page>*:not(.motes){position:relative;z-index:1}
+.sig-page .motes{z-index:0;--rise:-380px}
+.sig-orn{display:block;margin:0 auto;width:min(240px,70%);height:auto;color:var(--gold)}
+.sig-name{font-family:var(--serif);font-weight:600;font-size:clamp(2.3rem,10vw,3rem);letter-spacing:.1em;line-height:1.1;margin:1.5rem 0 .5rem}
+.sig-coll{font-family:var(--serif);font-size:.85rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-right:-.5em}
+.sig-motto{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.3rem,5.6vw,1.6rem);line-height:1.65;margin:2.2rem 0 1.6rem}
+.sig-motto span{display:block}
+.sig-heart{display:block;margin:0 auto;width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 
-  .cover-title span {
-    color: #ffd580;
-  }
+/* ---------- Lightbox ---------- */
+#lb{position:fixed;inset:0;z-index:80;background:rgba(32,22,36,.94);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#lb.open{opacity:1;visibility:visible}
+#lb .scroll{position:absolute;inset:0;overflow:auto;display:flex;padding:3.6rem 14px 2.6rem;-webkit-overflow-scrolling:touch}
+#lb img{flex:none;margin:auto;width:auto;height:auto;max-width:calc(100vw - 28px);max-height:calc(100dvh - 7rem);cursor:zoom-in;border-radius:3px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#lb.zoom img{max-width:none;max-height:none;height:auto;width:max(190vw,1100px);cursor:zoom-out}
+#lb .x{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,248,236,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+#lb .x svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}
+#lb .hint{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-family:var(--serif);letter-spacing:.08em;color:rgba(255,255,255,.7);font-size:.95rem;pointer-events:none}
+body.lock{overflow:hidden}
 
-  .cover-tagline {
-    font-family: 'Lora', serif;
-    font-style: italic;
-    font-size: 1.15rem;
-    color: rgba(255,255,255,0.85);
-    margin-top: 16px;
-    line-height: 1.6;
-  }
+/* ---------- Einblenden ---------- */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity 1.3s ease,transform 1.3s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .fig.reveal{transform:translateY(30px) scale(.985)}
+.js .fig.reveal.in{transform:none}
 
-  .scroll-hint {
-    position: absolute;
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: rgba(255,255,255,0.5);
-    font-family: 'Baloo 2', cursive;
-    font-size: 0.8rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    animation: bounce 2s ease-in-out infinite;
-  }
+/* ---------- Dezente Lichtanimationen ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .cover .glow{animation:shimmer 9s ease-in-out infinite}
+  .fig-italy .glow{animation:shimmer 11s ease-in-out infinite 1s}
+  .fig-home .glow{animation:pulse 6.5s ease-in-out infinite}
+  .breathe{animation:breathe 6.5s ease-in-out infinite}
+}
+@keyframes shimmer{0%,100%{opacity:0}50%{opacity:.42}}
+@keyframes pulse{0%,100%{opacity:.05}50%{opacity:.55}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.014)}}
 
-  @keyframes bounce {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(6px); }
-  }
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .motes{display:none}
+  .cue svg{animation:none}
+  #progress,.controls,#chapnav,#lb{transition:none}
+}
+@media (max-width:420px){body{font-size:1.08rem}.col{padding:0 22px}}
 
-  /* ---- STORY ---- */
-  .story-wrap {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 60px 28px 80px;
-  }
-
-  .chapter {
-    margin-bottom: 64px;
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .chapter.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .chapter-label {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 600;
-    font-size: 0.75rem;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--orange);
-    margin-bottom: 8px;
-  }
-
-  .chapter-title {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 800;
-    font-size: 1.8rem;
-    color: var(--teal);
-    margin-bottom: 24px;
-    line-height: 1.2;
-  }
-
-  .chapter-icon {
-    font-size: 2.5rem;
-    display: block;
-    margin-bottom: 12px;
-  }
-
-  p {
-    font-size: 1.05rem;
-    line-height: 1.9;
-    margin-bottom: 18px;
-    color: #3a3530;
-  }
-
-  p:last-child { margin-bottom: 0; }
-
-  .highlight-box {
-    background: linear-gradient(135deg, #e8f4f7 0%, #d0eaf0 100%);
-    border-left: 4px solid var(--teal-light);
-    border-radius: 0 12px 12px 0;
-    padding: 20px 24px;
-    margin: 28px 0;
-    font-style: italic;
-    font-size: 1.05rem;
-    line-height: 1.8;
-    color: #2a5060;
-  }
-
-  .orange-box {
-    background: linear-gradient(135deg, #fef3e7 0%, #fde8cc 100%);
-    border-left: 4px solid var(--orange);
-    border-radius: 0 12px 12px 0;
-    padding: 20px 24px;
-    margin: 28px 0;
-    font-style: italic;
-    font-size: 1.05rem;
-    line-height: 1.8;
-    color: #6b3010;
-  }
-
-  .divider {
-    text-align: center;
-    color: var(--orange);
-    font-size: 1.4rem;
-    margin: 40px 0;
-    letter-spacing: 12px;
-  }
-
-  /* Character cards */
-  .char-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin: 32px 0;
-  }
-
-  @media (max-width: 480px) {
-    .char-cards { grid-template-columns: 1fr; }
-  }
-
-  .char-card {
-    border-radius: 20px;
-    padding: 24px 20px;
-    text-align: center;
-  }
-
-  .char-card.happy {
-    background: linear-gradient(145deg, #e8f4f7, #cde8ef);
-    border: 2px solid #a8d8e3;
-  }
-
-  .char-card.balu {
-    background: linear-gradient(145deg, #fef0e0, #fde2c0);
-    border: 2px solid #f5c48a;
-  }
-
-  .char-card .icon { font-size: 3rem; margin-bottom: 8px; display: block; }
-
-  .char-card .name {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 800;
-    font-size: 1.4rem;
-    margin-bottom: 6px;
-  }
-
-  .char-card.happy .name { color: var(--teal); }
-  .char-card.balu .name { color: var(--orange-dark); }
-
-  .char-card .desc {
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: #555;
-    font-style: italic;
-  }
-
-  /* END */
-  .end-section {
-    text-align: center;
-    padding: 40px 20px;
-    background: linear-gradient(160deg, #1a3a4a, #2e6070);
-    border-radius: 28px;
-    color: white;
-    margin-top: 48px;
-  }
-
-  .end-section .big-emoji { font-size: 4rem; display: block; margin-bottom: 16px; }
-
-  .end-section h2 {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 800;
-    font-size: 2rem;
-    color: #ffd580;
-    margin-bottom: 16px;
-  }
-
-  .end-section p {
-    color: rgba(255,255,255,0.85);
-    max-width: 420px;
-    margin: 0 auto;
-    font-size: 1rem;
-    font-style: italic;
-  }
-
-  .paw-row {
-    font-size: 1.6rem;
-    letter-spacing: 6px;
-    margin-top: 20px;
-    opacity: 0.5;
-  }
-
-  /* dropcap */
-  .dropcap::first-letter {
-    font-family: 'Baloo 2', cursive;
-    font-weight: 800;
-    font-size: 3.8rem;
-    float: left;
-    line-height: 0.75;
-    margin-right: 6px;
-    margin-top: 6px;
-    color: var(--orange);
-  }
+/* ---------- Band II: Anpassungen für Querformat-Cover und Bilder ---------- */
+.cover.wide{width:min(90vw,560px);aspect-ratio:1672/941}
+.cover.wide .glow{background:radial-gradient(circle at 96% 32%,rgba(255,236,190,.9),transparent 15%),radial-gradient(circle at 12% 14%,rgba(255,226,200,.55),transparent 22%)}
+h1.long{font-size:clamp(2.9rem,13.5vw,5.2rem);line-height:1.04}
+.fig-decision{width:min(86%,440px);margin-left:0;margin-right:auto}
+@media (min-width:760px){.fig-decision{margin-left:-3.5rem}}
+.fig-decision .frame{border-radius:4px;overflow:hidden;box-shadow:var(--shadow)}
+.fig-arrival{--bw:980px}
+.fig-arrival .frame,.fig-friend .frame{overflow:hidden}
+.fig-meet .frame{border-radius:4px;overflow:hidden;box-shadow:var(--shadow)}
+.fig-friend{--bw:520px}
+@media (min-width:700px){.fig-arrival .frame,.fig-friend .frame{border-radius:6px;box-shadow:var(--shadow)}}
+.fig-arrival .glow{background:radial-gradient(circle at 72% 12%,rgba(255,236,180,.9),transparent 24%)}
+.fig-friend .glow{background:radial-gradient(circle at 90% 12%,rgba(255,236,190,.9),transparent 22%)}
+.portrait+.portrait{margin-top:3.2rem}
+.prev{margin-top:2.6rem;font-family:var(--serif);font-style:italic;font-size:1.15rem}
+.prev a{color:var(--ink);text-decoration:none;padding-bottom:3px;border-bottom:1px solid color-mix(in srgb,var(--gold) 70%,transparent);transition:color .2s,border-color .2s}
+.prev a:hover{color:var(--gold);border-color:var(--gold)}
+@media (prefers-reduced-motion:no-preference){
+  .fig-arrival .glow{animation:shimmer 11s ease-in-out infinite 1s}
+  .fig-friend .glow{animation:pulse 6.5s ease-in-out infinite}
+}
 </style>
 </head>
-<body>
+<body data-story="happy">
 
-<!-- COVER -->
-<div class="cover">
-  <div class="stars" id="stars"></div>
-  <div class="cover-content">
-    <div class="cat-emoji-pair">🐱🐆</div>
-    <div class="cover-subtitle">Eine Geschichte über Freundschaft & Familie</div>
-    <div class="cover-title">Happy &<br><span>Balu</span></div>
-    <div class="cover-tagline">Wie ein wilder Bengale eine Familie auf den Kopf stellte —<br>und dabei ihr Herz gewann.</div>
-  </div>
-  <div class="scroll-hint">▼ &nbsp; Geschichte lesen &nbsp; ▼</div>
+<!-- Gemeinsame Ornamente -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="paw" viewBox="62 3.5 26 17">
+      <g fill="currentColor">
+        <ellipse cx="75" cy="15.5" rx="4.6" ry="3.7"/>
+        <ellipse cx="68.2" cy="9.4" rx="1.8" ry="2.3"/>
+        <ellipse cx="72.6" cy="6.4" rx="1.8" ry="2.4"/>
+        <ellipse cx="77.4" cy="6.4" rx="1.8" ry="2.4"/>
+        <ellipse cx="81.8" cy="9.4" rx="1.8" ry="2.3"/>
+      </g>
+    </symbol>
+    <symbol id="sparkle" viewBox="-7 -7 14 14">
+      <path fill="currentColor" d="M0-6C.7-1.8 1.8-.7 6 0 1.8.7.7 1.8 0 6-.7 1.8-1.8.7-6 0-1.8-.7-.7-1.8 0-6z"/>
+    </symbol>
+    <symbol id="ornament" viewBox="0 0 150 24">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M4 12h52" stroke-width="1" opacity=".7"/>
+        <path d="M94 12h52" stroke-width="1" opacity=".7"/>
+      </g>
+      <g fill="currentColor">
+        <ellipse cx="75" cy="15.5" rx="4.6" ry="3.7"/>
+        <ellipse cx="68.2" cy="9.4" rx="1.8" ry="2.3"/>
+        <ellipse cx="72.6" cy="6.4" rx="1.8" ry="2.4"/>
+        <ellipse cx="77.4" cy="6.4" rx="1.8" ry="2.4"/>
+        <ellipse cx="81.8" cy="9.4" rx="1.8" ry="2.3"/>
+        <path d="M60 12l2-2 2 2-2 2zM86 12l2-2 2 2-2 2z" opacity=".8"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div class="controls" id="controls">
+  <button class="ctl" id="navBtn" aria-label="Kapitel" aria-expanded="false" aria-controls="chapnav">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+  <button class="ctl" id="nightBtn" aria-label="Nachtlesemodus umschalten" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+  </button>
 </div>
 
-<!-- STORY -->
-<div class="story-wrap">
+<nav id="chapnav" aria-label="Kapitel">
+  <ol>
+    <li><a href="#kapitel-1"><span>I</span>Happy und seine Familie</a></li>
+    <li><a href="#kapitel-2"><span>II</span>Ein Plan wird geschmiedet</a></li>
+    <li><a href="#kapitel-3"><span>III</span>Balu macht seinen großen Auftritt</a></li>
+    <li><a href="#kapitel-4"><span>IV</span>Happy ist nicht begeistert</a></li>
+    <li><a href="#kapitel-5"><span>V</span>Zwei Katzen, eine Familie</a></li>
+  </ol>
+</nav>
 
-  <!-- Intro: Die Familie -->
-  <div class="chapter" id="ch1">
-    <span class="chapter-icon">🏠</span>
-    <div class="chapter-label">Kapitel 1</div>
-    <div class="chapter-title">Eine Familie und ihr grau-weißes Wunder</div>
+<!-- ================= TITEL ================= -->
+<header class="hero" id="hero">
+  <div class="motes" aria-hidden="true"></div>
+  <p class="series">Pawstinger · <b>The Stories Behind the Paws</b></p>
 
-    <p class="dropcap">In einem gemütlichen Haus lebte eine vierköpfige Familie. Da war der Papa, der morgens früh zur Arbeit aufbrach und abends mit den Kindern spielte, als wäre der Tag gerade erst gestartet. Die Mama stand oft in der dampfenden Küche, wo es immer nach etwas Leckerem roch, oder sie saß konzentriert vor ihrem Laptop – und auf ihrem Schoß? Natürlich lag Happy.</p>
+  <div class="cover wide">
+    <picture>
+      <source srcset="images/balu-cover.webp" type="image/webp">
+      <img src="images/balu-cover.png" width="1536" height="864" alt="Happy, ein grau-weiß getigertes Kätzchen, und Balu, ein goldbraun gefleckter Bengal, liegen Seite an Seite unter Kirschblüten auf einer weichen Decke im Abendlicht" fetchpriority="high">
+    </picture>
+    <div class="glow" aria-hidden="true"></div>
+  </div>
 
-    <p>Happy war eine grau-weiße Katze mit dem weichsten Fell der Welt und einem Herz so groß wie ein Sofa. Er konnte einfach <em>fühlen</em>, wenn jemand traurig oder müde war – und schlich sich dann leise heran, um seinen Kopf an die Person zu kuscheln, bis alles ein bisschen besser wurde.</p>
+  <div class="hero-title">
+    <p class="band">Band II</p>
+    <h1 class="long">Freunde<br>fürs Leben</h1>
+    <p class="subtitle">Happy &amp; Balu</p>
+    <p class="true">Wahre Erinnerungen. Liebevoll erzählt. Mit einem Hauch Magie.</p>
+    <p class="teaser">Wie ein wilder Bengale<br>eine Familie auf den Kopf stellte<br>und dabei <em>ihr Herz gewann.</em></p>
+    <a class="cue" href="#kapitel-1">Lesen
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </div>
+</header>
 
-    <div class="char-cards">
-      <div class="char-card happy">
-        <span class="icon">🐱</span>
-        <div class="name">Happy</div>
-        <div class="desc">Grau-weiß, flauschig &amp; herzlich. Der beste Tröster der Welt – immer genau dann zur Stelle, wenn man ihn braucht.</div>
+<main id="book">
+
+<section class="chapter" id="kapitel-1" data-wash="1" data-title="Happy und seine Familie">
+  <div class="col">
+    <div class="chead reveal">
+      <div class="no">Kapitel I</div>
+      <h2>Happy und seine Familie</h2>
+      <svg aria-hidden="true"><use href="#ornament"/></svg>
+    </div>
+    <div class="prose">
+      <p class="open reveal">Happy war längst nicht mehr aus dem Alltag der Familie wegzudenken. Er spürte einfach, wenn jemand traurig oder müde war. Dann schlich er sich leise heran und kuschelte seinen Kopf an die Person, bis alles ein bisschen besser wurde.</p>
+      <p class="reveal">Lea nahm ihn nach der Schule und nach dem Sport als Erstes in den Arm, drückte und knuddelte ihn und gab ihm Küsse, bis er zufrieden schnurrte wie ein kleiner Motor. Max zeigte seine Zuneigung auf seine ganz eigene Art: mit einem kurzen Kratzen hinter dem Ohr und einem leisen „Na, Alter?“, bevor er weiterspielte. Und wenn Mama konzentriert vor ihrem Laptop saß, lag Happy natürlich auf ihrem Schoß.</p>
+      <p class="reveal">Happy war nicht einfach eine Katze. Er war ein Familienmitglied, mit einem Stammplatz auf dem Sofa, einem eigenen Kissen und der festen Überzeugung, dass er der eigentliche Chef im Haus war.</p>
+    </div>
+  </div>
+</section>
+
+<svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
+
+<section class="chapter" id="kapitel-2" data-wash="2" data-title="Ein Plan wird geschmiedet">
+  <div class="col">
+    <div class="chead reveal">
+      <div class="no">Kapitel II</div>
+      <h2>Ein Plan wird geschmiedet</h2>
+      <svg aria-hidden="true"><use href="#ornament"/></svg>
+    </div>
+    <div class="prose">
+      <p class="open reveal">Eines Abends saßen Mama und Papa zusammen auf dem Sofa. Happy lag natürlich dazwischen und schnurrte laut. Mama hatte sich schon seit einiger Zeit Gedanken gemacht, und heute sprach sie es aus.</p>
+
+      <figure class="fig fig-decision reveal">
+        <div class="frame">
+          <picture>
+            <source srcset="images/balu-decision.webp" type="image/webp">
+            <img src="images/balu-decision.png" width="1536" height="1536" loading="lazy" decoding="async" alt="Mama und Papa liegen entspannt auf dem Sofa und lächeln einander an, vor ihnen schläft Happy eingekuschelt in eine weiche Decke">
+          </picture>
+        </div>
+      </figure>
+
+      <p class="reveal">„Weißt du“, sagte sie leise und kraulte Happy hinter den Ohren, „Happy ist den ganzen Tag allein, wenn wir alle aus dem Haus sind. Die Kinder in der Schule, wir bei der Arbeit … das ist doch einsam. Ich würde ihm so gern einen Freund holen. Einen Spielkameraden.“</p>
+      <p class="reveal">Papas Augen begannen zu leuchten. „Ich hatte da schon immer einen Traum …“ Er machte eine theatralische Pause. „Einen Bengalen.“</p>
+      <p class="reveal">Mama verdrehte die Augen, aber sie lächelte dabei. Damit war die Sache entschieden: Ein Bengale sollte Happys neuer Freund werden. Und Happy? Der gähnte ausgiebig, streckte alle vier Pfoten von sich und schlief einfach weiter. Er ahnte noch nicht, was das bedeuten würde.</p>
+      <p class="reveal">Ein Bengale ist keine gewöhnliche Katze. Er sieht aus wie ein kleiner Leopard und benimmt sich manchmal auch so: wild, neugierig und laut. Sehr laut.</p>
+    </div>
+  </div>
+</section>
+
+<svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
+
+<section class="chapter" id="kapitel-3" data-wash="3" data-title="Balu macht seinen großen Auftritt">
+  <div class="col">
+    <div class="chead reveal">
+      <div class="no">Kapitel III</div>
+      <h2>Balu macht seinen großen Auftritt</h2>
+      <svg aria-hidden="true"><use href="#ornament"/></svg>
+    </div>
+    <div class="prose">
+      <p class="open reveal">Ein paar Wochen später stieg die ganze Familie ins Auto, alle vier. Denn so eine wichtige Mission erledigt man nur gemeinsam.</p>
+      <p class="reveal">Lea drückte die Hände auf die Knie und wippte aufgeregt. Max schaute aus dem Fenster und tat so, als wäre er ganz entspannt, aber seine Augen strahlten. Mama hielt schon die weiche Decke bereit. Und Papa strahlte wie ein kleines Kind am Geburtstag.</p>
+      <p class="reveal">Als sie ankamen und das kleine gefleckte Katzenbaby sahen, war es auch diesmal sofort um alle geschehen. Balu blickte sie mit großen, wachen Augen an, das Fell gefleckt wie bei einem kleinen Leoparden, und sagte dann sein erstes Wort:</p>
+      <figure class="fig fig-arrival bleed reveal">
+        <div class="frame">
+          <picture>
+            <source srcset="images/balu-arrival.webp" type="image/webp">
+            <img src="images/balu-arrival.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Die Familie begegnet dem kleinen Bengalkater Balu zum ersten Mal; Papa streckt ihm die Hände entgegen">
+          </picture>
+          <div class="glow" aria-hidden="true"></div>
+        </div>
+      </figure>
+      <p class="say reveal">„MIIIIAUUU!“</p>
+      <p class="reveal">So laut, dass alle zusammenzuckten. Und dann lachten. Balu war angekommen.</p>
+      <p class="reveal">Die Heimfahrt war lehrreich. Balu war nicht der Typ, der still in seiner Transportbox sitzt und die Landschaft beobachtet. Er kommentierte die gesamte Fahrt mit einem Dauerkonzert aus Miau, Mrrrp und noch mehr Miau. „Er redet gern“, stellte Max trocken fest. „Viel“, ergänzte Lea. Papa lachte. Mama hielt die Box fest.</p>
+    </div>
+  </div>
+</section>
+
+<svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
+
+<section class="chapter" id="kapitel-4" data-wash="1" data-title="Happy ist nicht begeistert">
+  <div class="col">
+    <div class="chead reveal">
+      <div class="no">Kapitel IV</div>
+      <h2>Happy ist nicht begeistert</h2>
+      <svg aria-hidden="true"><use href="#ornament"/></svg>
+    </div>
+    <div class="prose">
+      <p class="open reveal">Zu Hause angekommen, herrschte erst einmal große Stille. Happy saß mitten im Wohnzimmer, hob die rosa Nase und schnupperte. Dann sah er die Transportbox. Dann roch er Balu.</p>
+      <p class="say reveal">Sein Blick sagte alles: „Was. Ist. DAS?“</p>
+      <p class="reveal">Als Balu vorsichtig aus der Box tapste, blieb er kurz stehen und sah Happy an. Happy sah Balu an. Balu öffnete den Mund und sagte, natürlich, laut: „Miau!“</p>
+
+      <p class="reveal">Happy zog sich mit Würde auf seinen Lieblingsplatz zurück und schaute von dort oben auf den Neuankömmling hinunter. Als wollte er sagen: „Ich bin der Chef hier. Das war immer so. Das wird immer so bleiben.“</p>
+      <p class="reveal">Balu dagegen schien Happys königliche Geste gar nicht zu bemerken. Er entdeckte sofort seine geliebte Spiralspringfeder auf dem Boden, schoss mit Blitzgeschwindigkeit darauf zu und war drei Sekunden später schon wieder woanders.</p>
+
+      <figure class="fig fig-meet reveal">
+        <div class="frame">
+          <picture>
+            <source srcset="images/balu-first-meeting.webp" type="image/webp">
+            <img src="images/balu-first-meeting.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Happy beobachtet von der Couch aus aufmerksam den kleinen Balu, der auf dem Teppich zwischen Wollknäuel, Spielmaus und Feder herumtollt">
+          </picture>
+        </div>
+      </figure>
+
+      <p class="reveal">Die ersten Tage waren holprig. Happy fauchte manchmal. Balu rannte zu schnell und zu aufgedreht durch die Wohnung. Doch die Familie ließ beiden ihre Zeit. Mama sorgte dafür, dass Happy seinen ruhigen Platz hatte. Papa lenkte Balu mit Spielzeug ab. Und Lea redete Happy gut zu: „Er ist neu hier, Happy. Sei lieb.“</p>
+    </div>
+  </div>
+</section>
+
+<svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
+
+<section class="chapter" id="kapitel-5" data-wash="2" data-title="Zwei Katzen, eine Familie">
+  <div class="col">
+    <div class="chead reveal">
+      <div class="no">Kapitel V</div>
+      <h2>Zwei Katzen, eine Familie</h2>
+      <svg aria-hidden="true"><use href="#ornament"/></svg>
+    </div>
+    <div class="prose">
+      <p class="open reveal">Und dann, eines Morgens – niemand weiß mehr genau, wann es passiert ist – lagen Happy und Balu zusammen auf der Couch. Nicht weit voneinander entfernt, nicht ganz aneinandergekuschelt. Aber zusammen.</p>
+      <p class="reveal">Balu lag auf dem Rücken und beäugte die Decke, als wäre sie sein persönlicher Feind. Happy schlief mit halb offenem Mund, wie er es immer tat. Und irgendwie passte das einfach. Der ruhige, herzliche Happy und der laute, wilde Balu. Gegensätze, die sich ergänzten.</p>
+
+      <figure class="fig fig-friend bleed reveal">
+        <div class="frame">
+          <picture>
+            <source srcset="images/balu-friendship.webp" type="image/webp">
+            <img src="images/balu-friendship.png" width="1404" height="1536" loading="lazy" decoding="async" alt="Happy liegt entspannt oben auf dem Kratzbaum, während Balu unten in der kuscheligen Liegemulde sitzt und zu ihm hinaufschaut">
+          </picture>
+          <div class="glow" aria-hidden="true"></div>
+        </div>
+      </figure>
+
+      <p class="reveal">Heute sind die beiden ein Team. Wenn Balu mal wieder durch die Wohnung rast, als wolle er einen Weltrekord aufstellen, rollt Happy mit den Augen, aber er sieht ihm zu. Und wenn jemand in der Familie einen schlechten Tag hat, kommt Happy angeschlichen und legt sich dazu. Manchmal schaut Balu dann aus der Ferne zu und setzt sich schließlich auch dazu. Ein bisschen. Solange ihn niemand zu sehr anfassen will. Außer natürlich, wenn es dafür ein Leckerli gibt.</p>
+      <p class="reveal">„Schmusen? Nur gegen Bezahlung“, schien Balus Blick zu sagen, während er sein Leckerli in Empfang nahm, kurz schnurrte und dann wieder davonsprintete.</p>
+      <p class="reveal">Lea kuschelte mit beiden, so oft sie konnte. Papa spielte abends mit ihnen auf dem Boden. Happy kuschelte besonders gern auf Mamas Schoß. Balu hingegen nahm dort am liebsten Platz, wenn Mama gerade etwas aß, denn dabei konnte schließlich auch für ihn etwas herausspringen. Das Schmusen war dabei natürlich Nebensache.</p>
+
+      <div class="portrait reveal">
+        <h3>Happy</h3>
+        <div class="who">Tiger-weiß</div>
+        <p>Das Herzstück der Familie. Der stille Tröster, der einfach spürt, wenn jemand ihn braucht, und immer zur Stelle ist.</p>
+        <div class="traits"><div class="trait-line"><span>Liebenswert</span><span>Herzlich</span><span>Verschmust</span></div><div class="trait-line"><span>Neugierig</span><span>Spielfreudig</span><span>Immer dabei</span></div></div>
       </div>
-      <div class="char-card balu">
-        <span class="icon">🐆</span>
-        <div class="name">Balu</div>
-        <div class="desc">Bengalkater, gefleckt &amp; wild. Schnell wie der Wind, laut wie ein kleines Löwenbaby – und heimlich doch ein Schatz.</div>
+
+      <div class="portrait reveal">
+        <h3>Balu</h3>
+        <div class="who">Bengalkater</div>
+        <p>Gefleckt, schnell und laut. Eigenwillig und nicht besonders verschmust, aber liebevoll auf seine ganz eigene Art.</p>
+        <div class="traits"><div class="trait-line"><span>Neugierig</span><span>Mutig</span><span>Abenteuerlustig</span></div><div class="trait-line"><span>Verspielt</span><span>Laut</span><span>Eigenwillig</span></div></div>
       </div>
     </div>
-
-    <p>Lea, die Tochter, liebte Happy wie ihren allergrößten Schatz. Nach der Schule und nach dem Sport war das Erste, was sie tat: Happy in die Arme nehmen und ihn drücken, knuddeln, küssen – bis er zufrieden schnurrte wie ein kleiner Motor. Ihr jüngerer Bruder Max, der sich immer vor seinen Bildschirm setzte und davon träumte, eines Tages ein berühmter YouTuber zu werden, liebte Happy natürlich auch – aber er zeigte es eben auf seine ganz eigene Art: mit einem kurzen Kratzen hinterm Ohr und einem leisen „Na, Alter?" bevor er weiterspielte.</p>
-
-    <div class="highlight-box">
-      „Happy war nicht einfach eine Katze. Happy war ein Familienmitglied – mit einem Stammplatz auf dem Sofa, einem eigenen Kissen und der festen Überzeugung, dass er der eigentliche Chef im Haus war."
-    </div>
   </div>
+</section>
 
-  <div class="divider">✦ ✦ ✦</div>
+</main>
 
-  <!-- Kapitel 2: Die Idee -->
-  <div class="chapter" id="ch2">
-    <span class="chapter-icon">💡</span>
-    <div class="chapter-label">Kapitel 2</div>
-    <div class="chapter-title">Ein Plan wird geschmiedet</div>
+<!-- ================= ABSCHLUSS ================= -->
+<footer class="end">
+  <div class="col">
+    <svg class="orn reveal" aria-hidden="true"><use href="#ornament"/></svg>
+    <h2 class="reveal">Ende – oder doch erst der Anfang?</h2>
+    <p class="reveal">Happy hatte endlich einen Freund.<br>Balu hatte endlich eine Familie.</p>
+    <p class="reveal">Und unser Zuhause? Das war jetzt offiziell um vier Pfoten, zwei neugierige Augen und ungefähr tausend Miau reicher.</p>
 
-    <p class="dropcap">Eines Abends saßen Mama und Papa zusammen auf dem Sofa – Happy lag natürlich dazwischen und schnurrte laut – als Papa einen nachdenklichen Blick bekam.</p>
-
-    <p>„Weißt du," sagte er leise und kraulte Happy hinter den Ohren, „Happy ist den ganzen Tag allein, wenn wir alle aus dem Haus sind. Die Kinder in der Schule, wir bei der Arbeit… das ist doch einsam."</p>
-
-    <p>Mama nickte. Sie hatte schon eine Weile denselben Gedanken gehabt. „Er braucht jemanden. Einen Freund. Einen Spielkameraden."</p>
-
-    <p>Papas Augen fingen an zu leuchten. „Ich hatte da schon immer einen Traum…" Er pausierte theatralisch. „Einen Bengalen."</p>
-
-    <p>Mama rollte die Augen – aber sie lächelte dabei. Und Happy? Happy gähnte einmal ausgiebig, streckte alle vier Pfoten von sich und schlief einfach weiter. Er ahnte noch nicht, was das bedeuten würde.</p>
-
-    <div class="orange-box">
-      Ein Bengale! Das ist keine normale Katze. Das ist ein Tier, das aussieht wie ein kleiner Leopard und sich manchmal auch so benimmt – wild, neugierig, laut. Sehr laut.
-    </div>
-  </div>
-
-  <div class="divider">✦ ✦ ✦</div>
-
-  <!-- Kapitel 3: Balu kommt -->
-  <div class="chapter" id="ch3">
-    <span class="chapter-icon">🚗</span>
-    <div class="chapter-label">Kapitel 3</div>
-    <div class="chapter-title">Balu macht seinen großen Auftritt</div>
-
-    <p class="dropcap">Ein paar Wochen später lud sich die ganze Familie ins Auto. Alle vier. Denn so eine wichtige Mission macht man nur zusammen.</p>
-
-    <p>Lea drückte die Hände auf die Knie und wippte aufgeregt. Max starrte zum Fenster hinaus und tat so, als wäre er ganz entspannt – aber seine Augen strahlten. Mama hielt schon mal die weiche Decke bereit. Und Papa? Papa strahlte wie ein kleines Kind am Geburtstag.</p>
-
-    <p>Als sie ankamen und das kleine gefleckte Katzenbaby sahen, war es um alle geschehen. Bengalkätzchen Balu blickte sie an – mit diesen großen, wachen Augen, dem gefleckten Fell wie ein Mini-Leopard – und sagte dann lautstark sein erstes Wort:</p>
-
-    <div class="highlight-box">
-      „MIIIIAUUU!"
+    <div class="next reveal">
+      <svg class="orn" aria-hidden="true" style="margin-bottom:1.4rem"><use href="#ornament"/></svg>
+      <div class="lab">Als Nächstes</div>
+      <div class="nm">Tom &amp; Heidi</div>
+      <p>Wie Tom und Heidi in die Familie kamen, erzählt Band III.</p>
+      <a class="next-link" href="tom-heidi.html">Weiterlesen</a>
     </div>
 
-    <p>So laut, dass alle zusammenzuckten. Und dann lachten. Balu war angekommen.</p>
-
-    <p>Die Heimfahrt war… lehrreich. Balu war nicht der Typ, der still in einer Transportbox saß und die Landschaft beobachtete. Er kommentierte die gesamte Fahrt mit einem Non-Stop-Konzert aus Miau, Mrrrp, Miau-Miau und noch mehr Miau. „Er redet gern," stellte Max trocken fest. „Viel," ergänzte Lea. Papa lachte. Mama hielt die Box fest.</p>
+    <p class="prev reveal"><a href="index.html">Zurück zu Band I · Happy</a></p>
   </div>
 
-  <div class="divider">✦ ✦ ✦</div>
-
-  <!-- Kapitel 4: Happy trifft Balu -->
-  <div class="chapter" id="ch4">
-    <span class="chapter-icon">😾</span>
-    <div class="chapter-label">Kapitel 4</div>
-    <div class="chapter-title">Happy ist nicht begeistert</div>
-
-    <p class="dropcap">Zuhause angekommen herrschte erst einmal große Stille. Happy saß in der Mitte des Wohnzimmers, hob seine rosa Nase und schnupperte. Dann sah er die Transportbox. Dann roch er Balu.</p>
-
-    <p>Sein Blick sagte alles: <em>„Was. Ist. DAS?"</em></p>
-
-    <p>Als Balu vorsichtig aus der Box tapste, blieb er kurz stehen und sah Happy an. Happy sah Balu an. Balu öffnete den Mund und sagte – natürlich – laut: „Miau!"</p>
-
-    <p>Happy zog sich mit Würde auf seinen Lieblingsplatz zurück, das oberste Regal des Kratzbaums, und schaute von dort oben auf den Neuankömmling hinunter. Als würde er sagen: „Ich bin der Chef hier. Das war immer so. Das wird immer so bleiben."</p>
-
-    <div class="orange-box">
-      Balu dagegen schien Happys königliche Geste gar nicht zu bemerken. Er entdeckte sofort seine geliebte Spiralspringfeder auf dem Boden, schoss mit Blitzgeschwindigkeit darauf zu – und war drei Sekunden später schon wieder woanders.
+  <!-- FOTOALBUM „Hinter der Geschichte – echte Erinnerungen“ (fester Bestandteil aller Geschichten).
+       Die Fotos werden unten im Skript in der Liste ALBUM eingetragen, nicht hier im HTML.
+       Solange die Liste leer ist, erscheint kein Rahmen, nur der Hinweis „folgen in Kürze“. -->
+  <details class="behind reveal" id="album">
+    <summary>Hinter der Geschichte – echte Erinnerungen</summary>
+    <div class="inner">
+      <p class="album-intro">Hinter jeder Illustration steckt eine echte Erinnerung. Hier findest du einige der besonderen Momente, mit denen die Freundschaft von Happy und Balu wirklich begann.</p>
+      <p class="album-soon" id="albumSoon">Die Originalaufnahmen zu dieser Geschichte folgen in Kürze.</p>
+      <div class="album-grid" id="albumGrid"></div>
+      <p class="album-end">Die Bilder mögen einen Hauch Magie enthalten, doch die Geschichte dahinter ist echt.<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4.5 16 4.5 10.2A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.4C19.5 16 12 20.5 12 20.5z"/></svg></p>
     </div>
+  </details>
 
-    <p>Die ersten Tage waren holprig. Happy fauchte manchmal. Balu rannte zu schnell und zu aufgedreht durch die Wohnung. Doch die Familie ließ beiden ihre Zeit. Mama sorgte dafür, dass Happy seinen ruhigen Platz hatte. Papa lenkte Balu mit Spielzeug ab. Lea redete Happy gut zu: „Er ist neu hier, Happy. Sei lieb." Und Max filmte heimlich die lustigsten Momente für seinen YouTube-Kanal.</p>
-  </div>
-
-  <div class="divider">✦ ✦ ✦</div>
-
-  <!-- Kapitel 5: Freundschaft -->
-  <div class="chapter" id="ch5">
-    <span class="chapter-icon">🐾</span>
-    <div class="chapter-label">Kapitel 5</div>
-    <div class="chapter-title">Zwei Katzen, eine Familie</div>
-
-    <p class="dropcap">Und dann, eines Morgens – niemand weiß mehr genau, wann es passiert ist – lagen Happy und Balu zusammen auf der Couch. Nicht weit voneinander entfernt. Nicht ganz aneinander gekuschelt. Aber zusammen.</p>
-
-    <p>Balu lag auf dem Rücken und beäugte die Decke, als wäre sie sein persönlicher Feind. Happy schlief mit halboffenem Mund, wie er es immer tat. Und irgendwie passte das einfach. Der ruhige, herzliche Happy. Der laute, wilde Balu. Gegensätze, die sich ergänzten.</p>
-
-    <p>Heute sind die beiden ein Team. Wenn Balu mal wieder durch die Wohnung rast als würde er einen Weltrekord aufstellen wollen, rollt Happy mit den Augen – aber er sieht ihm zu. Und wenn jemand in der Familie einen schlechten Tag hat, kommt Happy angeschlichen und legt sich dazu. Manchmal schaut Balu dann aus der Ferne zu – und setzt sich dann auch hin. Ein bisschen. Solange niemand ihn zu sehr anfassen will. Außer natürlich… wenn es dafür ein Leckerli gibt.</p>
-
-    <div class="highlight-box">
-      „Schmusen? Nur gegen Bezahlung," schien Balus Blick zu sagen, während er sein Leckerli in Empfang nahm und dabei kurz schnurrte – bevor er wieder davonsprintete."
+  <!-- ============================================================
+       PAWSTINGER · SCHLUSSSEITE – in allen Geschichten unverändert verwenden.
+       Für englische Geschichten nur die Texte tauschen:
+         Zeile 1: True memories.
+         Zeile 2: Told with love.
+         Zeile 3: A little touch of magic.
+       ============================================================ -->
+  <section class="sig" aria-label="Pawstinger Story Collection">
+    <div class="sig-page reveal">
+      <div class="motes" aria-hidden="true"></div>
+      <svg class="sig-orn" viewBox="0 0 240 28" aria-hidden="true">
+        <use href="#sparkle" x="6" y="7" width="14" height="14"/>
+        <path d="M30 14h66M144 14h66" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".7" fill="none"/>
+        <use href="#paw" x="104" y="4" width="32" height="20"/>
+        <use href="#sparkle" x="220" y="7" width="14" height="14"/>
+      </svg>
+      <div class="sig-name">Pawstinger</div>
+      <div class="sig-coll">The Story Collection</div>
+      <p class="sig-motto"><span>Wahre Erinnerungen.</span><span>Liebevoll erzählt.</span><span>Mit einem Hauch Magie.</span></p>
+      <svg class="sig-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4.5 16 4.5 10.2A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.4C19.5 16 12 20.5 12 20.5z"/></svg>
     </div>
+  </section>
+</footer>
 
-    <p>Lea kuschelte mit beiden, so oft sie konnte. Max filmte sie dabei. Papa spielte mit ihnen abends auf dem Boden. Und Mama? Mama hatte jetzt zwei kleine Babys auf dem Schoß – wobei Balu meistens nach zwanzig Sekunden wieder weiterzog, wenn kein Futter in Sicht war.</p>
-  </div>
-
-  <div class="divider">✦ ✦ ✦</div>
-
-  <!-- Ende -->
-  <div class="chapter" id="ch6">
-    <div class="end-section">
-      <span class="big-emoji">🐱🐆</span>
-      <h2>Ende – oder doch erst der Anfang?</h2>
-      <p>Happy hatte endlich einen Freund. Balu hatte endlich eine Familie. Und das Haus? Das war jetzt offiziell um zwei Pfoten, vier Augen und ungefähr tausend Miau reicher.</p>
-      <div class="paw-row">🐾 🐾 🐾 🐾 🐾</div>
-    </div>
-  </div>
-
+<!-- ================= LIGHTBOX ================= -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Bild, vergrößert" aria-hidden="true">
+  <div class="scroll"><img id="lbImg" alt=""></div>
+  <button class="x" id="lbClose" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="hint" id="lbHint">Bild antippen zum Zoomen</div>
 </div>
 
 <script>
-  // Starfield
-  const starsEl = document.getElementById('stars');
-  for (let i = 0; i < 60; i++) {
-    const s = document.createElement('div');
-    s.className = 'star';
-    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*4}s;animation-duration:${2+Math.random()*3}s;width:${Math.random()>0.7?4:2}px;height:${Math.random()>0.7?4:2}px`;
-    starsEl.appendChild(s);
+/* ============================================================
+   FOTOALBUM – hier die Originalfotos eintragen (Reihenfolge = Anzeige).
+   Fotos liegen im Ordner images/album-balu/. Beispiel für einen Eintrag:
+     { src:'images/album-balu/01-balu-abholung.jpg', w:1600, h:1200,
+       alt:'Balu bei der Abholung',
+       caption:'Bildunterschrift (optional)', date:'Sommer 2024' },
+   w/h = Breite/Höhe des Fotos in Pixel (erhält das Seitenverhältnis);
+   caption und date sind optional. Leere Liste = Album zeigt nur den Hinweis.
+   ============================================================ */
+var ALBUM=[
+];
+
+(function(){
+  var doc=document, root=doc.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Lesefortschritt + Bedienelemente ---- */
+  var bar=doc.getElementById('progress'), controls=doc.getElementById('controls'), ticking=false;
+  function update(){
+    var h=root.scrollHeight-window.innerHeight, y=window.scrollY||root.scrollTop;
+    bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,y/h)):0)+')';
+    controls.classList.toggle('show',y>window.innerHeight*.5);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+  window.addEventListener('resize',update);update();
+
+  /* ---- Nachtmodus ---- */
+  var nightBtn=doc.getElementById('nightBtn'), meta=doc.querySelector('meta[name="theme-color"]');
+  function setNight(on,save){
+    if(on)root.setAttribute('data-theme','night');else root.removeAttribute('data-theme');
+    nightBtn.setAttribute('aria-pressed',on?'true':'false');
+    if(meta)meta.setAttribute('content',on?'#1D1928':'#FAEFE3');
+    if(save){try{localStorage.setItem('pawstinger-night',on?'1':'0');}catch(e){}}
+  }
+  setNight(root.getAttribute('data-theme')==='night',false);
+  nightBtn.addEventListener('click',function(){setNight(root.getAttribute('data-theme')!=='night',true);});
+
+  /* ---- Kapitelnavigation ---- */
+  var nav=doc.getElementById('chapnav'), navBtn=doc.getElementById('navBtn');
+  function toggleNav(open){
+    var o=typeof open==='boolean'?open:!nav.classList.contains('open');
+    nav.classList.toggle('open',o);navBtn.setAttribute('aria-expanded',o?'true':'false');
+  }
+  navBtn.addEventListener('click',function(e){e.stopPropagation();toggleNav();});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))toggleNav(false);});
+  doc.addEventListener('click',function(e){if(!nav.contains(e.target))toggleNav(false);});
+
+  var links={};[].forEach.call(nav.querySelectorAll('a'),function(a){links[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var cur=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){
+        Object.keys(links).forEach(function(k){links[k].classList.remove('current');});
+        var l=links[en.target.id];if(l)l.classList.add('current');
+      }});
+    },{rootMargin:'-45% 0px -50% 0px'});
+    [].forEach.call(doc.querySelectorAll('.chapter'),function(c){cur.observe(c);});
+
+    /* ---- Sanftes Einblenden ---- */
+    var rv=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');rv.unobserve(en.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    [].forEach.call(doc.querySelectorAll('.reveal'),function(el){rv.observe(el);});
+
+    /* ---- Partikel nur sichtbar, wenn Titelbereich im Bild ---- */
+    var hero=doc.getElementById('hero');
+    new IntersectionObserver(function(es){hero.classList.toggle('paused',!es[0].isIntersecting);}).observe(hero);
+  }else{
+    [].forEach.call(doc.querySelectorAll('.reveal'),function(el){el.classList.add('in');});
   }
 
-  // Scroll reveal
-  const chapters = document.querySelectorAll('.chapter');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  chapters.forEach(c => observer.observe(c));
+  /* ---- Goldene Lichtpartikel (Titelbereich & Schlussseite) ---- */
+  if(!reduce){
+    [].forEach.call(doc.querySelectorAll('.motes'),function(box){
+      var inSig=!!box.closest('.sig-page'), n=inSig?9:(window.innerWidth<600?16:26);
+      for(var i=0;i<n;i++){
+        var p=doc.createElement('i'), s=3+Math.random()*(inSig?5:7);
+        p.style.cssText='left:'+(Math.random()*100)+'%;width:'+s+'px;height:'+s+'px;'+
+          'animation-duration:'+((inSig?16:18)+Math.random()*22)+'s;animation-delay:-'+(Math.random()*30)+'s;'+
+          '--dx:'+((Math.random()*60-30)|0)+'px';
+        box.appendChild(p);
+      }
+    });
+  }
+
+  /* ---- Lightbox (Aushang & Fotoalbum) ---- */
+  var lb=doc.getElementById('lb'), lbImg=doc.getElementById('lbImg'), lbClose=doc.getElementById('lbClose'),
+      lbHint=doc.getElementById('lbHint'), noticeBtn=doc.getElementById('noticeBtn'), noticeImg=doc.getElementById('noticeImg'), lastFocus=null;
+  function openLb(src,alt,label){
+    lastFocus=doc.activeElement;
+    lbImg.src=src;lbImg.alt=alt||'';lb.setAttribute('aria-label',label||'Bild, vergrößert');
+    lb.classList.remove('zoom');lbHint.textContent='Bild antippen zum Zoomen';
+    lb.classList.add('open');lb.setAttribute('aria-hidden','false');doc.body.classList.add('lock');lbClose.focus();
+  }
+  function closeLb(){
+    lb.classList.remove('open');lb.setAttribute('aria-hidden','true');doc.body.classList.remove('lock');
+    if(lastFocus)lastFocus.focus();
+  }
+  if(noticeBtn&&noticeImg)noticeBtn.addEventListener('click',function(){openLb(noticeImg.currentSrc||noticeImg.src,noticeImg.alt,'Bild, vergrößert');});
+  lbClose.addEventListener('click',closeLb);
+  lbImg.addEventListener('click',function(e){
+    e.stopPropagation();
+    var z=lb.classList.toggle('zoom');
+    lbHint.textContent=z?'Zum Lesen wischen · antippen zum Verkleinern':'Bild antippen zum Zoomen';
+    var sc=lb.querySelector('.scroll');
+    if(z){sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;sc.scrollTop=0;}
+  });
+  lb.querySelector('.scroll').addEventListener('click',function(e){if(e.target===this)closeLb();});
+  /* ---- Fotoalbum: Fotos aus der Liste ALBUM aufbauen ---- */
+  (function(){
+    var grid=doc.getElementById('albumGrid'), soon=doc.getElementById('albumSoon');
+    if(!grid||!ALBUM.length)return;
+    ALBUM.forEach(function(it){
+      var fig=doc.createElement('figure'), btn=doc.createElement('button'), img=doc.createElement('img');
+      fig.className='photo';btn.type='button';btn.setAttribute('aria-label','Foto vergrößern');
+      img.src=it.src;img.alt=it.alt||it.caption||'Erinnerungsfoto';img.loading='lazy';img.decoding='async';
+      if(it.w&&it.h){img.width=it.w;img.height=it.h;}
+      btn.appendChild(img);fig.appendChild(btn);
+      if(it.caption||it.date){
+        var fc=doc.createElement('figcaption');
+        if(it.date){var d=doc.createElement('span');d.className='date';d.textContent=it.date;fc.appendChild(d);}
+        if(it.caption)fc.appendChild(doc.createTextNode(it.caption));
+        fig.appendChild(fc);
+      }
+      btn.addEventListener('click',function(){openLb(it.full||it.src,img.alt,'Foto, vergrößert');});
+      grid.appendChild(fig);
+    });
+    if(soon)soon.hidden=true;
+  })();
+
+  doc.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){if(lb.classList.contains('open'))closeLb();else toggleNav(false);}
+  });
+})();
 </script>
 </body>
 </html>
