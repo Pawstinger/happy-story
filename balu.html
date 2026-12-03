@@ -316,6 +316,15 @@ h1.long{font-size:clamp(2.9rem,13.5vw,5.2rem);line-height:1.04}
   .fig-arrival .glow{animation:shimmer 11s ease-in-out infinite 1s}
   .fig-friend .glow{animation:pulse 6.5s ease-in-out infinite}
 }
+
+/* ---------- Pawstinger · Beacons ---------- */
+.pawstinger-world{padding:1.6rem 24px calc(2.8rem + env(safe-area-inset-bottom,0px));text-align:center;background:var(--bg)}
+.pawstinger-world p{margin:0 0 .85rem;font-size:.95rem;font-style:italic;color:var(--ink-soft);line-height:1.6}
+.pawstinger-world a{display:inline-block;max-width:100%;padding:.65rem 1.4rem;border:1px solid #CDB4D9;border-radius:999px;background:#E8D8EE;color:#4A3547;font-family:var(--serif);font-size:1.2rem;font-weight:600;line-height:1.4;text-decoration:none;transition:background .2s,border-color .2s}
+.pawstinger-world a:hover{background:#DDCDF2;border-color:var(--gold)}
+.pawstinger-world .world-tagline{margin:.85rem 0 0;font-size:.75rem;font-style:normal}
+[data-theme="night"] .pawstinger-world a{background:#40334E;color:var(--ink);border-color:#806B95}
+[data-theme="night"] .pawstinger-world a:hover{background:#514060;border-color:var(--gold)}
 </style>
 </head>
 <body data-story="happy">
@@ -605,6 +614,11 @@ h1.long{font-size:clamp(2.9rem,13.5vw,5.2rem);line-height:1.04}
       <svg class="sig-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S4.5 16 4.5 10.2A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.4C19.5 16 12 20.5 12 20.5z"/></svg>
     </div>
   </section>
+  <div class="pawstinger-world">
+    <p>Unsere Geschichte geht weiter …</p>
+    <a href="https://beacons.ai/pawstinger" lang="en">Explore the Pawstinger World</a>
+    <p class="world-tagline" lang="en">Four cats. One family. Endless adventures.</p>
+  </div>
 </footer>
 
 <!-- ================= LIGHTBOX ================= -->
